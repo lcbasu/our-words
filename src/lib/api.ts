@@ -40,6 +40,8 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 export interface Reading {
   text: string;
   adapter: "live" | "demo";
+  /** Set when live Iris was unavailable and a labelled canned answer was used. */
+  fallback?: string;
 }
 
 /** Sends one practice clip and waits for Iris's reading. */
@@ -58,7 +60,7 @@ export async function recognize(blob: Blob, target: string, attempt: number, sig
     signal,
   });
   if (!res.ok) throw await errorFrom(res);
-  const { id, adapter } = (await res.json()) as { id: string; adapter: "live" | "demo" };
+  const { id, adapter, fallback } = (await res.json()) as { id: string; adapter: "live" | "demo"; fallback?: string };
 
   const started = Date.now();
   let wait = 500;
@@ -67,7 +69,7 @@ export async function recognize(blob: Blob, target: string, attempt: number, sig
     const poll = await fetch(`/api/recognize/${encodeURIComponent(id)}`, { signal });
     if (!poll.ok) throw await errorFrom(poll);
     const result = (await poll.json()) as { status: string; text?: string | null; error?: string };
-    if (result.status === "done") return { text: result.text ?? "", adapter };
+    if (result.status === "done") return { text: result.text ?? "", adapter, fallback };
     if (result.status === "failed") throw new FriendlyError("Iris couldn't read that clip. Try once more.");
     await sleep(wait);
     wait = Math.min(1500, wait + 250);

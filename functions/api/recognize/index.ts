@@ -1,9 +1,10 @@
 import type { PagesFunction } from "../../../src/server/cf";
 // POST a ~3 s practice clip (base64 text body). Returns a job id to poll.
 // The clip is passed straight to Sign-Speak and never written anywhere here.
-import { ApiError, pickAdapter, type Env } from "../../../src/server/adapters";
+import { ApiError, demoAdapter, pickAdapter, type Env } from "../../../src/server/adapters";
 import { errorResponse, json, limitOf, MAX_VIDEO_BASE64, takeBudget, VIDEO_TYPES } from "../../../src/server/http";
 
+const OUT_OF_BUDGET = new Set(["insufficient_credits", "account_suspended", "daily_budget", "quota_exceeded"]);
 const BASE64_RE = /^[A-Za-z0-9+/]+={0,2}$/;
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
@@ -17,13 +18,27 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       throw new ApiError(400, "bad_video", "That clip didn't arrive in one piece. Try again.");
     }
     const adapter = pickAdapter(env);
-    if (adapter.name === "live" && !(await takeBudget(env, "recognize", limitOf(env.RECOGNIZE_DAILY_LIMIT, 400)))) {
-      throw new ApiError(503, "daily_budget", "Iris has used up today's practice budget for this demo. Try again tomorrow.");
-    }
-    const target = adapter.name === "demo" ? safeDecode(request.headers.get("x-target") ?? "") : undefined;
+    const target = safeDecode(request.headers.get("x-target") ?? "");
     const attempt = Number(request.headers.get("x-attempt") ?? "1") || 1;
-    const job = await adapter.startRecognition({ base64, mimeType, target, attempt });
-    return json({ id: job.id, adapter: adapter.name }, 202);
+    if (adapter.name === "demo") {
+      const job = await adapter.startRecognition({ base64, mimeType, target, attempt });
+      return json({ id: job.id, adapter: "demo" }, 202);
+    }
+    try {
+      if (!(await takeBudget(env, "recognize", limitOf(env.RECOGNIZE_DAILY_LIMIT, 400)))) {
+        throw new ApiError(503, "daily_budget", "Iris has used up today's practice budget for this demo.");
+      }
+      const job = await adapter.startRecognition({ base64, mimeType });
+      return json({ id: job.id, adapter: "live" }, 202);
+    } catch (err) {
+      // Out of credits or over today's cap: keep the practice flow usable with a
+      // canned sample, and say so plainly in the response the app shows.
+      if (err instanceof ApiError && OUT_OF_BUDGET.has(err.code)) {
+        const job = await demoAdapter().startRecognition({ base64, mimeType, target, attempt });
+        return json({ id: job.id, adapter: "demo", fallback: "Iris is out of practice credits right now, so this answer is a canned sample, not a reading of your video." }, 202);
+      }
+      throw err;
+    }
   } catch (err) {
     return errorResponse(err);
   }
