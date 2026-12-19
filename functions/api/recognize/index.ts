@@ -4,7 +4,9 @@ import type { PagesFunction } from "../../../src/server/cf";
 import { ApiError, demoAdapter, pickAdapter, type Env } from "../../../src/server/adapters";
 import { errorResponse, json, limitOf, MAX_VIDEO_BASE64, takeBudget, VIDEO_TYPES } from "../../../src/server/http";
 
-const OUT_OF_BUDGET = new Set(["insufficient_credits", "account_suspended", "daily_budget", "quota_exceeded"]);
+// Only a 402 from Sign-Speak (the account can't pay) falls back to a labelled
+// canned answer. Every other failure, our daily cap included, is shown as an error.
+const OUT_OF_BUDGET = new Set(["insufficient_credits", "account_suspended"]);
 const BASE64_RE = /^[A-Za-z0-9+/]+={0,2}$/;
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
@@ -26,12 +28,12 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     }
     try {
       if (!(await takeBudget(env, "recognize", limitOf(env.RECOGNIZE_DAILY_LIMIT, 400)))) {
-        throw new ApiError(503, "daily_budget", "Iris has used up today's practice budget for this demo.");
+        throw new ApiError(503, "daily_budget", "Iris has done all the readings it can for today. Try again tomorrow; the book still works.");
       }
       const job = await adapter.startRecognition({ base64, mimeType });
       return json({ id: job.id, adapter: "live" }, 202);
     } catch (err) {
-      // Out of credits or over today's cap: keep the practice flow usable with a
+      // The account can't pay (402): keep the practice flow usable with a
       // canned sample, and say so plainly in the response the app shows.
       if (err instanceof ApiError && OUT_OF_BUDGET.has(err.code)) {
         const job = await demoAdapter().startRecognition({ base64, mimeType, target, attempt });

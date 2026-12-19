@@ -2,7 +2,7 @@
 // the microphone is never requested.
 
 export function pickMimeType(isSupported: (t: string) => boolean = (t) => MediaRecorder.isTypeSupported(t)): string {
-  // MP4 first: it is what Sign-Speak's docs show, and Safari only records MP4.
+  // MP4 first: Sign-Speak read MP4 and refused WebM (unsupported_media) in a live test on 19 Dec 2026.
   const prefs = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
   return prefs.find((t) => {
     try {
@@ -11,6 +11,11 @@ export function pickMimeType(isSupported: (t: string) => boolean = (t) => MediaR
       return false;
     }
   }) ?? "";
+}
+
+/** Sign-Speak accepts MP4 but refused WebM in a live test, so this decides whether live practice can work. */
+export function canRecordMp4(): boolean {
+  return typeof MediaRecorder !== "undefined" && pickMimeType().startsWith("video/mp4");
 }
 
 export async function openCamera(): Promise<MediaStream> {

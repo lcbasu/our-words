@@ -435,7 +435,7 @@ table.trk th{font-size:12px;white-space:normal;vertical-align:bottom}table.trk t
 <div class="wrap">
 
 <header>
-  <div class="kicker">Our Words · IRIS 5 hackathon submission · draft 1 · 19 December 2026</div>
+  <div class="kicker">Our Words · IRIS 5 hackathon submission · draft 2 · 19 December 2026</div>
   <h1>Written answers, <mark>ready to paste</mark></h1>
   <p class="lede">Draft answers for the submission form, a 3-minute film outline, and the gaps to close before 31 December, 23:59 ET.</p>
   <nav class="toc2">
@@ -455,7 +455,7 @@ table.trk th{font-size:12px;white-space:normal;vertical-align:bottom}table.trk t
     <tr><th>What</th><th>Link</th><th>State</th></tr>
     <tr><td>Live app (free, no sign-up, through 5 Jan)</td><td>https://our-words.pages.dev</td><td><span class="pill p-good">Live</span></td></tr>
     <tr><td>Repo (MIT)</td><td>https://github.com/lcbasu/our-words</td><td><span class="pill p-good">Public, CI green</span></td></tr>
-    <tr><td>Which adapter is active</td><td>https://our-words.pages.dev/api/status</td><td><span class="pill p-warn">Live, but the key has no credits yet</span></td></tr>
+    <tr><td>Which adapter is active</td><td>https://our-words.pages.dev/api/status</td><td><span class="pill p-good">Live, real IRIS 5 readings</span></td></tr>
     <tr><td>Film</td><td>to add</td><td><span class="pill p-bad">Not made</span></td></tr>
   </table></div>
 </section>
@@ -472,24 +472,25 @@ table.trk th{font-size:12px;white-space:normal;vertical-align:bottom}table.trk t
   <h2>Endpoints used</h2>
   <div class="tbl"><table>
     <tr><th>Endpoint</th><th>Used for</th><th>Details</th><th>Code</th></tr>
-    <tr><td><code>POST /v1/sign/translations</code></td><td>Reading a parent's 3 s practice clip</td><td><code>iris.5.glance</code>; inline base64 <code>input.data</code> with <code>mime_type</code>; <code>Idempotency-Key</code> per attempt</td><td><span class="src">src/server/adapters.ts, functions/api/recognize/index.ts</span></td></tr>
+    <tr><td><code>POST /v1/sign/translations</code></td><td>Reading a parent's 6 s practice clip (the word signed twice)</td><td><code>iris.5.glance</code>; inline base64 MP4 in <code>input.data</code> with <code>mime_type</code>; <code>Idempotency-Key</code> per attempt</td><td><span class="src">src/server/adapters.ts, functions/api/recognize/index.ts</span></td></tr>
     <tr><td><code>GET /v1/sign/translations/{id}</code></td><td>Polling the reading</td><td>Browser polls our function, which holds the key</td><td><span class="src">functions/api/recognize/[id].ts</span></td></tr>
     <tr><td><code>POST /v1/sign/generations</code></td><td>Avatar video for everyday words</td><td><code>slg.3.md</code>, avatar <code>v2-subject-2</code>, solid backdrop in the app's paper colour #F3EFE6; idempotency key per word per day</td><td><span class="src">functions/api/avatar/index.ts</span></td></tr>
     <tr><td><code>GET /v1/sign/generations/{id}</code></td><td>Fetching the finished MP4</td><td>Downloaded once into Workers KV; every later view for every family is free</td><td><span class="src">functions/api/avatar/index.ts</span></td></tr>
   </table></div>
-  <p class="small">Not used: realtime WebRTC. A 3 s clip over REST is enough for single-word practice and keeps the key server-side with no client secrets (plan D-2).</p>
+  <p class="small">Not used: realtime WebRTC. A 6 s clip over REST is enough for single-word practice and keeps the key server-side with no client secrets (plan D-2).</p>
 </section>
 
 <section id="verify">
   <h2>Technical verification</h2>
   <blockquote>
-    <p>The repo works from a clean clone: <code>npm ci && npm test</code> runs 58 unit tests (sign matching, on-device storage and export/import, both API adapters, every Pages Function, the name-sign rule). <code>npx playwright install chromium && npm run test:e2e</code> runs 15 end-to-end tests on mobile and desktop against <code>wrangler pages dev</code> with a fake camera: onboarding, adding a recorded name sign, practising three words, the name-sign mirror, exporting and re-importing the family book, and keyboard focus. GitHub Actions runs all of it on every pull request.</p>
+    <p>The repo works from a clean clone: <code>npm ci && npm test</code> runs 60 unit tests (sign matching, on-device storage and export/import, both API adapters, every Pages Function, the name-sign rule). <code>npx playwright install chromium && npm run test:e2e</code> runs 15 end-to-end tests on mobile and desktop against <code>wrangler pages dev</code> with a fake camera: onboarding, adding a recorded name sign, practising three words, the name-sign mirror, exporting and re-importing the family book, and keyboard focus. GitHub Actions runs all of it on every pull request. On production, a CC-licensed clip of HELLO signed twice came back from IRIS 5 as "Hello!" (confidence 0.99), and Iris's reading of a 14 s clip, "Book. Every day, my daughter and I read a book.", matched the target "book".</p>
   </blockquote>
   <ul class="ruled">
-    <li><b>58 unit tests pass</b>: high · <span class="src">npm test, 19 Dec 2026</span></li>
+    <li><b>60 unit tests pass</b>: high · <span class="src">npm test, 19 Dec 2026</span></li>
     <li><b>15 e2e tests pass (1 desktop-only test skipped on mobile)</b>: high · <span class="src">npx playwright test, 19 Dec 2026</span></li>
     <li><b>CI green on PRs #1 and #2</b>: high · <span class="src">github.com/lcbasu/our-words/actions</span></li>
-    <li><b>Real IRIS 5 reading verified end to end</b>: unknown · <span class="src">blocked: key returns 402 insufficient_credits</span></li>
+    <li><b>Real IRIS 5 reading verified on production</b>: high · <span class="src">"Hello!" 0.992 and "Book. Every day…" 0.985 from Wikimedia Commons CC clips, 19 Dec 2026</span></li>
+    <li><b>Chrome WebM is refused, MP4 is read; the app records MP4</b>: high · <span class="src">live jobs, 19 Dec 2026</span></li>
   </ul>
 </section>
 
@@ -512,7 +513,7 @@ table.trk th{font-size:12px;white-space:normal;vertical-align:bottom}table.trk t
     <tr><th>Time</th><th>Scene</th><th>On screen</th></tr>
     <tr><td>0:00–0:20</td><td>The problem</td><td>Over 90% of Deaf children are born to hearing parents (source to confirm before use). Generic apps teach "cat", not your dog's name.</td></tr>
     <tr><td>0:20–0:55</td><td>The child teaches</td><td>A real Deaf child or adult records a name sign; the card lands in the book with tape: "name sign · recorded by …".</td></tr>
-    <tr><td>0:55–1:50</td><td>Tonight's three words</td><td>A parent on a phone: watch, 3-2-1, sign "milk"; "Iris read: more. Not quite."; again; "Iris read: milk. That's it."; the child's version plays.</td></tr>
+    <tr><td>0:55–1:50</td><td>Tonight's three words</td><td>A parent on a phone: watch, 3-2-1, sign "milk" twice; "Iris read: more. Not quite."; again; "Iris read: milk. That's it."; the child's version plays.</td></tr>
     <tr><td>1:50–2:15</td><td>The avatar's place</td><td>An everyday word with the avatar, labelled practice aid; "Record her way" replaces it.</td></tr>
     <tr><td>2:15–2:35</td><td>Never invented</td><td>Trying to add a name sign without a recording; the rule explains itself. Mirror practice for Nani.</td></tr>
     <tr><td>2:35–2:50</td><td>Close</td><td>Deaf testers credited by name; our-words.pages.dev; links to Deaf-led classes.</td></tr>
@@ -524,8 +525,8 @@ table.trk th{font-size:12px;white-space:normal;vertical-align:bottom}table.trk t
   <h2>Before submitting</h2>
   <div class="tbl"><table>
     <tr><th>#</th><th>Gap</th><th>Owner</th><th>Status</th></tr>
-    <tr><td class="w-id">1</td><td>Put credit on the Sign-Speak key (402 today)</td><td>Lokesh</td><td><span class="pill st-blocked">Blocked</span></td></tr>
-    <tr><td class="w-id">2</td><td>One real reading on production, then pre-render 6 avatar words</td><td>Claude, after 1</td><td><span class="pill st-to-do">To do</span></td></tr>
+    <tr><td class="w-id">1</td><td>Put credit on the Sign-Speak key</td><td>Lokesh</td><td><span class="pill st-done">Done</span></td></tr>
+    <tr><td class="w-id">2</td><td>One real reading on production, then pre-render 6 avatar words</td><td>Claude</td><td><span class="pill st-done">Done</span></td></tr>
     <tr><td class="w-id">3</td><td>Deaf signers for the film and testers to credit</td><td>Lokesh</td><td><span class="pill st-to-do">To do</span></td></tr>
     <tr><td class="w-id">4</td><td>Film, 3 minutes or less</td><td>Lokesh</td><td><span class="pill st-to-do">To do</span></td></tr>
     <tr><td class="w-id">5</td><td>Paste these answers and submit by 31 Dec, 23:59 ET</td><td>Lokesh</td><td><span class="pill st-to-do">To do</span></td></tr>

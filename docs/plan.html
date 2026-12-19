@@ -435,9 +435,9 @@ table.trk th{font-size:12px;white-space:normal;vertical-align:bottom}table.trk t
 <div class="wrap">
 
 <header>
-  <div class="kicker">Our Words · IRIS 5 hackathon · version 1 · 19 December 2026</div>
+  <div class="kicker">Our Words · IRIS 5 hackathon · version 2 · 19 December 2026</div>
   <h1>Our Words: a family's <mark>own sign dictionary</mark></h1>
-  <p class="lede">Built, tested and live at our-words.pages.dev; recognition is waiting on Sign-Speak credits, and the film and Deaf signers are Lokesh's.</p>
+  <p class="lede">Built, tested and live at our-words.pages.dev with real IRIS 5 readings and 6 cached avatar words; the film and Deaf signers are Lokesh's.</p>
   <nav class="toc2">
     <a href="#method">Today → going forward</a>
     <a href="#mock">Screens</a>
@@ -492,7 +492,7 @@ flowchart LR
   <div class="shots">
     <figure><img src="shots/mobile-2-book.png" alt="The Patel family book: Oreo name-sign card with washi tape, and the Tonight bar"><figcaption>1 · The book. Taps "Practise with Iris".</figcaption></figure>
     <figure><img src="shots/mobile-4-practice.png" alt="Practice intro for too loud?, with the reference to watch first"><figcaption>2 · Watch the reference, then "I'm ready".</figcaption></figure>
-    <figure><img src="shots/mobile-5-countdown.png" alt="Camera countdown with a fake test camera"><figcaption>3 · 3-2-1, then 3 s of video (test camera shown).</figcaption></figure>
+    <figure><img src="shots/mobile-5-countdown.png" alt="Camera countdown with a fake test camera"><figcaption>3 · 3-2-1, then 6 s of video (test camera shown).</figcaption></figure>
     <figure><img src="shots/mobile-6-result.png" alt="Result: Iris read: too loud. That's it. With the out-of-credits note"><figcaption>4 · What Iris read, then the reference plays.</figcaption></figure>
     <figure><img src="shots/mobile-3-card.png" alt="Oreo name-sign card page with the mirror option"><figcaption>Name signs: copy in a mirror; Iris never grades them.</figcaption></figure>
     <figure><img src="shots/mobile-7-add.png" alt="Add a word form with the name-sign rule"><figcaption>Add a word: name signs must be recorded.</figcaption></figure>
@@ -515,9 +515,9 @@ flowchart LR
   <figure>
     <div class="dia dia-wide"><pre class="mermaid">
 flowchart LR
-  A["Camera, 3 s, no audio&lt;br/&gt;src/lib/recorder.ts"]:::built --> B["Base64 POST&lt;br/&gt;/api/recognize"]:::built
+  A["Camera, 6 s MP4, no audio,&lt;br/&gt;sign it twice&lt;br/&gt;src/lib/recorder.ts"]:::built --> B["Base64 POST&lt;br/&gt;/api/recognize"]:::built
   B --> C["POST /v1/sign/translations&lt;br/&gt;iris.5.glance, inline data"]:::ext
-  B -. "402 or daily cap" .-> D["Labelled canned answer&lt;br/&gt;demo adapter"]:::built
+  B -. "402 only" .-> D["Labelled canned answer&lt;br/&gt;demo adapter"]:::built
   C --> E["Poll /api/recognize/:id&lt;br/&gt;GET /v1/sign/translations/:id"]:::ext
   E --> F["matchSign: synonyms,&lt;br/&gt;stems, filler words&lt;br/&gt;src/lib/match.ts"]:::built
   D --> F
@@ -544,7 +544,7 @@ flowchart LR
   <div class="tbl"><table>
     <tr><th>What</th><th>Where</th><th>Leaves the device?</th></tr>
     <tr><td>Family, cards, recordings, practice log</td><td>IndexedDB (<code>src/lib/store.ts</code>)</td><td>Only by export to a file</td></tr>
-    <tr><td>Practice clip</td><td>Memory, then Sign-Speak</td><td>Yes, for reading only; our server never stores it</td></tr>
+    <tr><td>Practice clip (6 s MP4)</td><td>Memory, then Sign-Speak</td><td>Yes, for reading only; our server never stores it</td></tr>
     <tr><td>Avatar video per word</td><td>Workers KV <code>our-words-cache</code></td><td>Shared by all families; contains no family data</td></tr>
   </table></div>
 </section>
@@ -553,10 +553,11 @@ flowchart LR
   <h2>Decisions needed from you</h2>
   <div class="tbl"><table>
     <tr><th>#</th><th>Question</th><th>Options</th><th>Recommended</th></tr>
-    <tr><td class="w-id">D-1</td><td>The live key gets <code>402 insufficient_credits</code>. How do we get credit onto it?</td><td>Apply the $100 hackathon credit in the Sign-Speak dashboard · ask Sign-Speak support</td><td><span class="pill p-bad">Apply the credit now; blocks live recognition</span></td></tr>
+    <tr><td class="w-id">D-1</td><td>Credit on the key</td><td>Resolved 19 Dec: registration redone, 400 credits</td><td><span class="pill p-good">Done</span></td></tr>
     <tr><td class="w-id">D-2</td><td>Recognition over REST or realtime WebRTC?</td><td>REST translations (built) · WebRTC with client secrets</td><td><span class="pill p-good">REST for 3 s clips; WebRTC only if the film needs sub-second</span></td></tr>
     <tr><td class="w-id">D-3</td><td>Send the target word as Sign-Speak's <code>hint</code>?</td><td>Yes · no</td><td><span class="pill p-good">No: it would push Iris towards the answer and make the feedback dishonest</span></td></tr>
-    <tr><td class="w-id">D-4</td><td>Pre-render the 6 sample avatar words once credits work?</td><td>Yes, 6 generations · let judges trigger them</td><td><span class="pill p-good">Yes, so judges never wait for a render</span></td></tr>
+    <tr><td class="w-id">D-4</td><td>Pre-render the 6 sample avatar words</td><td>Done 19 Dec</td><td><span class="pill p-good">Done</span></td></tr>
+    <tr><td class="w-id">D-6</td><td>Practice clip length</td><td>3 s once · 6 s, signed twice (built)</td><td><span class="pill p-good">6 s, twice: a single 2.4 s sign read empty; twice in 5.8 s read "Hello!"</span></td></tr>
     <tr><td class="w-id">D-5</td><td>Daily caps on paid calls</td><td>400 readings, 40 new avatar words (set) · other</td><td><span class="pill p-good">Keep until per-call pricing is known</span></td></tr>
   </table></div>
 </section>
@@ -583,16 +584,18 @@ flowchart LR
     <summary>Evidence and risks<span class="small">Every claim with its source and confidence.</span></summary>
     <ul class="ruled">
       <li><b>Live site reports the live adapter</b>: high · <span class="src">GET https://our-words.pages.dev/api/status → "adapter":"live", 19 Dec 2026</span></li>
-      <li><b>Sign-Speak answers 402 insufficient_credits for the key</b>: high · <span class="src">GET /api/avatar?word=milk on production, 19 Dec 2026</span></li>
-      <li><b>Sign-Speak calls made while building: 3, all refused with 402, so no credit spent</b>: high · <span class="src">1 avatar, 2 recognition; KV budget counters</span></li>
-      <li><b>58 unit tests and 15 e2e tests pass; CI green</b>: high · <span class="src">npm test; npx playwright test; github.com/lcbasu/our-words/actions</span></li>
+      <li><b>Before credits: 3 calls refused with 402, nothing spent. After credits: 6 avatar renders and 5 recognitions</b>: high · <span class="src">KV counters; scripts in this session</span></li>
+      <li><b>Sign-Speak refuses Chrome MediaRecorder WebM (job fails unsupported_media); MP4 is read</b>: high · <span class="src">slrtx_d75dc7b7… vs slrtx_9e4601b7…, 19 Dec 2026</span></li>
+      <li><b>A single 2.4 s sign reads empty; signed twice in 5.8 s reads "Hello!" (0.992); a 14 s clip reads "Book. Every day, my daughter and I read a book." (0.985)</b>: high for these clips, moderate in general · <span class="src">Wikimedia Commons Hello1.ogv (CC BY-SA 3.0), ASL BOOK.ogv (CC BY 3.0)</span></li>
+      <li><b>Avatar clips are 0.5 to 1.05 s, 688×512, on the paper backdrop</b>: high · <span class="src">ffprobe on the cached MP4s</span></li>
+      <li><b>60 unit tests and 15 e2e tests pass; CI green</b>: high · <span class="src">npm test; npx playwright test; github.com/lcbasu/our-words/actions</span></li>
       <li><b>PopSign teaches 500+ signs, not ~100</b>: high · <span class="src">PopSign App Store listing (MacArthur-Bates CDI)</span></li>
       <li><b>NVIDIA Signs shows a 0/100 progress scale for "The Basics" and no custom vocabulary</b>: moderate · <span class="src">signs-ai.com, fetched 19 Dec 2026</span></li>
       <li><b>The ASL App: Deaf-owned, 2,500+ signs, slow motion, no feedback on your signing</b>: high · <span class="src">App Store listing, Ink &amp; Salt</span></li>
       <li><b>WFD and WASLI advise against avatars replacing human signers</b>: high · <span class="src">wasli.org/news/wfd-wasli-statement-use-signing-avatars (2018)</span></li>
       <li><b>Endpoint shapes</b>: high · <span class="src">docs.sign-speak.com openapi.json: SignTranslationRequest, SignGenerationRequest, MediaInput</span></li>
-      <li><b>Risk: Sign-Speak may not accept WebM from Chrome</b> · the recorder prefers MP4 (Chrome 126+, Safari); untested until credits work (unknown)</li>
-      <li><b>Risk: single-word clips read poorly</b> · IRIS 5 is benchmarked on 10–20 s sentences; matching accepts a word inside a sentence and the result always shows what Iris read (moderate)</li>
+      <li><b>Risk: browsers that only record WebM (Firefox)</b> · confirmed unsupported; the app says "Practise in Chrome, Edge or Safari" (high)</li>
+      <li><b>Risk: single-word clips read poorly</b> · confirmed for one 2.4 s clip; practice asks for the sign twice in 6 s; not yet tested with a real parent (moderate)</li>
       <li><b>Risk: KV budget counter drifts under bursts</b> · it is a guard rail; worst case a few extra calls a day (high)</li>
     </ul>
   </details>
@@ -648,7 +651,7 @@ flowchart LR
 <script>
 (function () {
   // Task tracker data. Statuses: To do, In progress, Needs your decision, Blocked, Done, Moved.
-  var UPDATED = "19 December 2026, 17:40 IST";
+  var UPDATED = "19 December 2026, 18:10 IST";
   var STAGES = [
     { k: "now", label: "Build" },
     { k: "next", label: "Before 31 Dec" },
@@ -674,14 +677,14 @@ flowchart LR
       what: "58 vitest, 15 Playwright (mobile and desktop).", why: "Technical verification for judges.", how: "GitHub Actions on every PR.", done: "PRs #1 and #2 green and merged.", ref: ".github/workflows/ci.yml" },
     { id: 9, s: "now", st: "Done", size: "S", t: "Deploy to Cloudflare Pages",
       what: "our-words.pages.dev with Functions and KV.", why: "Live link for judges.", how: "wrangler pages deploy.", done: "/api/status reports live.", ref: "https://our-words.pages.dev" },
-    { id: 10, s: "decide", st: "Blocked", size: "S", t: "Put credit on the Sign-Speak key",
-      what: "The key answers 402 insufficient_credits.", why: "Live recognition and avatars need it.", how: "Apply the $100 credit in the Sign-Speak dashboard (D-1).", done: "GET /api/avatar?word=milk returns video/mp4.", ref: "" },
-    { id: 11, s: "next", st: "Blocked", size: "S", t: "Verify live recognition with a real signer",
-      what: "Sign 'milk' once on the live site.", why: "Confirms MP4/WebM acceptance and matching on real IRIS output.", how: "After task 10; at most 5 calls.", done: "Result shows a real reading, no fallback note.", ref: "" },
-    { id: 12, s: "next", st: "Blocked", size: "S", t: "Pre-render the 6 sample avatar words",
-      what: "bath time, milk, swimming, more, sleep, all done.", why: "Judges never wait (D-4).", how: "Open each card once on production.", done: "KV holds 6 avatar MP4s.", ref: "" },
+    { id: 10, s: "decide", st: "Done", size: "S", t: "Put credit on the Sign-Speak key",
+      what: "The key answers 402 insufficient_credits.", why: "Live recognition and avatars need it.", how: "Apply the $100 credit in the Sign-Speak dashboard (D-1).", done: "Done: registration redone; avatar for milk returned video/mp4.", ref: "" },
+    { id: 11, s: "next", st: "Done", size: "S", t: "Verify live recognition with a real signer",
+      what: "Sign 'milk' once on the live site.", why: "Confirms MP4/WebM acceptance and matching on real IRIS output.", how: "After task 10; at most 5 calls.", done: "Done with CC clips: WebM refused; MP4 read 'Hello!' when signed twice in 6 s. Practice now records 6 s MP4.", ref: "README.md" },
+    { id: 12, s: "next", st: "Done", size: "S", t: "Pre-render the 6 sample avatar words",
+      what: "bath time, milk, swimming, more, sleep, all done.", why: "Judges never wait (D-4).", how: "Open each card once on production.", done: "Done: 6 MP4s in KV (0.5 to 1 s each), Slow button added.", ref: "" },
     { id: 13, s: "decide", st: "To do", size: "M", t: "Recruit Deaf signers and testers",
-      what: "Real recordings for the Patels' name signs, and Deaf testers credited.", why: "No faked signing; Deaf-community impact is 30% of the score.", how: "Lokesh sources; replace placeholders via Add recording.", done: "Credited in README and the film.", ref: "" },
+      what: "Also one real Deaf signer practising on a phone, to confirm 6 s, signed-twice clips read well. Real recordings for the Patels' name signs, and Deaf testers credited.", why: "No faked signing; Deaf-community impact is 30% of the score.", how: "Lokesh sources; replace placeholders via Add recording.", done: "Credited in README and the film.", ref: "" },
     { id: 14, s: "decide", st: "To do", size: "M", t: "Film, 3 minutes or less",
       what: "A parent practises 3 words; Aanya's name-sign card plays.", why: "Demo is 10% of the score.", how: "Outline in docs/submission.html.", done: "Uploaded, link in the submission.", ref: "docs/submission.html" },
     { id: 15, s: "decide", st: "To do", size: "S", t: "Submit written answers by 31 Dec, 23:59 ET",

@@ -238,3 +238,10 @@ fieldset { border: 0; padding: 0; margin: 0; }
   .frame .rec i { width: 100%; }
 }
 label.btn:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.frame .slow {
+  position: absolute; right: 8px; top: 8px; z-index: 2; min-height: 32px; padding: 4px 12px;
+  border: 0; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 600;
+  background: rgba(255, 253, 248, 0.92); color: var(--ink);
+}
+.frame .slow[aria-pressed="true"] { background: var(--ink); color: var(--paper); }

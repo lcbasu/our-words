@@ -96,3 +96,12 @@ describe("demo adapter", () => {
     expect(await demoAdapter().startAvatar("milk")).toEqual({ unavailable: true });
   });
 });
+
+describe("real IRIS 5 output from the live check (19 Dec 2026)", () => {
+  it("counts the readings Iris actually returned", async () => {
+    const { matchSign } = await import("../../src/lib/match");
+    expect(matchSign("hello", "Hello!").verdict).toBe("match");
+    expect(matchSign("book", "Book. Every day, my daughter and I read a book.").verdict).toBe("match");
+    expect(matchSign("hello", "").verdict).toBe("nothing");
+  });
+});

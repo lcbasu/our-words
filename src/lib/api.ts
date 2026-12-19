@@ -70,7 +70,11 @@ export async function recognize(blob: Blob, target: string, attempt: number, sig
     if (!poll.ok) throw await errorFrom(poll);
     const result = (await poll.json()) as { status: string; text?: string | null; error?: string };
     if (result.status === "done") return { text: result.text ?? "", adapter, fallback };
-    if (result.status === "failed") throw new FriendlyError("Iris couldn't read that clip. Try once more.");
+    if (result.status === "failed") {
+      if (result.error === "unsupported_media")
+        throw new FriendlyError("Iris can't read this browser's video format yet. Practise in Chrome, Edge or Safari.");
+      throw new FriendlyError("Iris couldn't read that clip. Try once more.");
+    }
     await sleep(wait);
     wait = Math.min(1500, wait + 250);
   }
