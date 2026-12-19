@@ -49,6 +49,9 @@ test("adding a card: a name sign must be recorded, then it joins the book", asyn
   await page.getByRole("button", { name: "Add to our book" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText('"Grandpa Dev"');
   await expect(page.getByText("name sign · recorded by Aanya, 7")).toBeVisible();
+  await page.getByRole("button", { name: "Slow" }).click();
+  await expect(page.getByRole("button", { name: "Normal speed" })).toHaveAttribute("aria-pressed", "true");
+  expect(await page.locator("video").evaluate((v: HTMLVideoElement) => v.playbackRate)).toBe(0.5);
   await page.getByRole("link", { name: "Back to the book" }).click();
   await expect(page.getByTestId("card").filter({ hasText: "Grandpa Dev" })).toBeVisible();
 });

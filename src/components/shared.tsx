@@ -108,7 +108,11 @@ export function SignVideo({ card, family, autoPlay = false }: { card: Card; fami
       {state === "ready" && src && (
         <>
           <span class="label">{label}</span>
-          <button type="button" class="slow" aria-pressed={slow} onClick={() => setSlow((v) => !v)}>
+          <button type="button" class="slow" aria-pressed={slow} onClick={() => {
+              const next = !slow;
+              setSlow(next);
+              if (videoEl.current) videoEl.current.playbackRate = next ? 0.5 : 1;
+            }}>
             {slow ? "Normal speed" : "Slow"}
           </button>
           <video
