@@ -53,6 +53,11 @@ export function SignVideo({ card, family, autoPlay = false }: { card: Card; fami
   const [src, setSrc] = useState<string | null>(null);
   const [state, setState] = useState<"loading" | "ready" | "placeholder" | "demo" | "error">("loading");
   const [reason, setReason] = useState("");
+  const [slow, setSlow] = useState(false);
+  const videoEl = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    if (videoEl.current) videoEl.current.playbackRate = slow ? 0.5 : 1;
+  }, [slow, src]);
   const [message, setMessage] = useState("");
   const tracks = useRef<string | null>(null);
 
@@ -103,7 +108,12 @@ export function SignVideo({ card, family, autoPlay = false }: { card: Card; fami
       {state === "ready" && src && (
         <>
           <span class="label">{label}</span>
+          <button type="button" class="slow" aria-pressed={slow} onClick={() => setSlow((v) => !v)}>
+            {slow ? "Normal speed" : "Slow"}
+          </button>
           <video
+            ref={videoEl}
+            onLoadedMetadata={(e) => (e.currentTarget.playbackRate = slow ? 0.5 : 1)}
             src={src}
             controls
             playsInline

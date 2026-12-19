@@ -6,9 +6,12 @@ import { recognize, FriendlyError } from "../lib/api";
 import { logPractice, today } from "../lib/store";
 import { irisCanCheck, tonightsWords } from "../lib/tonight";
 import { CameraFrame, countdownAndRecord, useCamera } from "./Camera";
+import { canRecordMp4 } from "../lib/recorder";
 import { SignVideo } from "./shared";
 
-const SECONDS = 3;
+// Measured on the live API (19 Dec 2026): a single 2.4 s sign came back empty;
+// the same sign done twice in about 6 s read as "Hello!". So parents sign twice.
+const SECONDS = 6;
 
 type Step = "intro" | "camera" | "reading" | "result" | "error";
 
@@ -130,14 +133,19 @@ export function Practice({ state, cardId }: { state: AppState; cardId?: string }
 
       {step === "intro" && (
         <section class="sheet">
-          <p style={{ marginTop: 0 }}>Watch {reference} first, then sign it to the camera. Iris tells you what it read.</p>
+          <p style={{ marginTop: 0 }}>Watch {reference} first. Then sign it to the camera twice, with a short pause between. Iris tells you what it read.</p>
           <SignVideo card={card} family={family} />
           {card.tip && <p class="tip"><b>{card.source === "recording" ? `${card.signedBy?.name}'s tip` : "Tip"}</b>{card.tip}</p>}
           <div class="row" style={{ marginTop: 14 }}>
             <button class="btn" onClick={go} data-testid="ready">I'm ready, start the camera</button>
             {words.length > 1 && <button class="btn quiet" onClick={next}>Skip this word</button>}
           </div>
-          <p class="small">Three seconds of video, no sound. {demo ? "" : "Iris reads it and nothing is kept on our server."}</p>
+          <p class="small">Six seconds of video, no sound. {demo ? "" : "Iris reads it and nothing is kept on our server."}</p>
+          {!demo && !canRecordMp4() && (
+            <p class="demo-note" role="note">
+              This browser records a video format Iris can't read yet. Practise in Chrome, Edge or Safari.
+            </p>
+          )}
         </section>
       )}
 
@@ -145,7 +153,7 @@ export function Practice({ state, cardId }: { state: AppState; cardId?: string }
         <section class="sheet">
           <CameraFrame
             cam={cam}
-            label={phase === "recording" ? `Sign "${card.word}" now` : step === "reading" ? "Iris is reading…" : "Get ready"}
+            label={phase === "recording" ? `Sign "${card.word}" twice` : step === "reading" ? "Iris is reading…" : "Get ready"}
             phase={phase}
             count={count}
             seconds={SECONDS}

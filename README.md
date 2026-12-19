@@ -28,11 +28,25 @@ The WFD and WASLI advise against avatars as replacements for human signers. In O
 | Part | Where | Notes |
 | --- | --- | --- |
 | App | `src/` (Preact + Vite) | Mobile first. Family book in IndexedDB on the device. Export/import as a JSON file with recordings. |
-| Practice | `src/components/Practice.tsx` | 3 s clip, video only, sent for recognition, then matched to the target with synonyms (`src/lib/match.ts`). |
+| Practice | `src/components/Practice.tsx` | 6 s clip, video only, the parent signs the word twice; recorded as MP4 and matched to the target with synonyms (`src/lib/match.ts`). |
 | Recognition | `functions/api/recognize` | `POST /v1/sign/translations` with inline base64 video, model `iris.5.glance`; the browser polls `GET /v1/sign/translations/{id}` through the function. Video is never stored by our server. |
 | Avatar | `functions/api/avatar` | `POST /v1/sign/generations`, cached per word in Workers KV so credits are spent once per word for everyone. |
-| Adapters | `src/server/adapters.ts` | `live` switches on when the `SIGN_SPEAK_API_KEY` secret exists; otherwise a labelled `demo` adapter returns canned answers. `GET /api/status` says which is active. |
+| Adapters | `src/server/adapters.ts` | `live` switches on when the `SIGN_SPEAK_API_KEY` secret exists; otherwise a labelled `demo` adapter returns canned answers. If Sign-Speak answers 402 (no credits), practice falls back to a canned answer that says so. `GET /api/status` says which is active. |
 | Guard rails | `src/server/http.ts` | Daily caps on paid calls (`RECOGNIZE_DAILY_LIMIT`, `AVATAR_DAILY_LIMIT`). |
+
+## Live check (19 Dec 2026)
+
+Run against production with CC-licensed Wikimedia Commons clips (test only, never shown as anyone's family signing):
+
+| Clip | Sent as | IRIS 5 read |
+| --- | --- | --- |
+| [Hello1.ogv](https://commons.wikimedia.org/wiki/File:Hello1.ogv) (E5SUON, CC BY-SA 3.0), 3 s through Chrome's MediaRecorder | WebM | Refused: `unsupported_media` |
+| Same, through the app | MP4 | Empty text |
+| Same clip, 2.4 s, clean MP4 | MP4 | Empty text |
+| [ASL BOOK.ogv](https://commons.wikimedia.org/wiki/File:ASL_BOOK.ogv) (Richard Goodrow, CC BY 3.0), 14 s | MP4 | "Book. Every day, my daughter and I read a book." (0.985) |
+| Hello1 signed twice, 5.8 s | MP4 | "Hello!" (0.992) |
+
+So the recorder uses MP4 and practice asks for the sign twice in 6 s. Browsers that can only record WebM (Firefox) get a clear message.
 
 ## Run it
 

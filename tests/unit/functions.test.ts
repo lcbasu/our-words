@@ -66,7 +66,7 @@ describe("/api/recognize in demo mode", () => {
 });
 
 describe("/api/recognize live budget", () => {
-  it("stops paid calls once the daily budget is spent, and says the answer is canned", async () => {
+  it("stops paid calls once the daily budget is spent, with an honest error", async () => {
     const kv = new MemoryKV();
     const env: Env = { SIGN_SPEAK_API_KEY: "k", CACHE: kv, RECOGNIZE_DAILY_LIMIT: "1" };
     const fetchMock = vi.fn(async () => new Response(JSON.stringify({ id: "slrtx_9", status: "queued" }), { status: 202 }));
@@ -74,9 +74,9 @@ describe("/api/recognize live budget", () => {
     const make = () => new Request("https://x", { method: "POST", headers: { "x-video-type": "video/mp4", "x-target": "milk" }, body: "AAAA" });
     const first = (await (await recognize(ctx(env, make()))).json()) as any;
     expect(first).toMatchObject({ id: "slrtx_9", adapter: "live" });
-    const second = (await (await recognize(ctx(env, make()))).json()) as any;
-    expect(second.adapter).toBe("demo");
-    expect(second.fallback).toMatch(/canned sample/);
+    const res2 = await recognize(ctx(env, make()));
+    expect(res2.status).toBe(503);
+    expect(((await res2.json()) as any).error.code).toBe("daily_budget");
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });
@@ -150,6 +150,15 @@ describe("when the live account is out of credits", () => {
     expect(body.fallback).toMatch(/canned sample/);
     const r = await poll(ctx(env, new Request(`https://x/api/recognize/${body.id}`), { id: body.id }));
     expect(await r.json()).toMatchObject({ status: "done", text: "milk", adapter: "demo" });
+  });
+
+  it("never fakes an answer for other failures, such as a quota limit", async () => {
+    const env: Env = { SIGN_SPEAK_API_KEY: "k", CACHE: new MemoryKV() };
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ error: { code: "quota_exceeded" } }), { status: 429 })));
+    const req = new Request("https://x", { method: "POST", headers: { "x-video-type": "video/mp4", "x-target": "milk" }, body: "AAAA" });
+    const res = await recognize(ctx(env, req));
+    expect(res.status).toBe(429);
+    expect(((await res.json()) as any).fallback).toBeUndefined();
   });
 
   it("shows the avatar placeholder instead of an error", async () => {
