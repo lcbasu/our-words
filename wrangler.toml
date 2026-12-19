@@ -1,0 +1,16 @@
+name = "our-words"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "dist"
+
+# Avatar videos are cached here so Sign-Speak credits are spent once per word.
+# Also holds the approximate daily budget counters.
+[[kv_namespaces]]
+binding = "CACHE"
+id = "78d3d43a4e3242f2aad17186f373a7fe"
+
+[vars]
+RECOGNITION_MODEL = "iris.5.glance"
+AVATAR_MODEL = "slg.3.md"
+AVATAR_ID = "v2-subject-2"
+RECOGNIZE_DAILY_LIMIT = "400"
+AVATAR_DAILY_LIMIT = "40"

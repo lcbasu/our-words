@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IRIS 5: round 2</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--paper:#ecebe6;--ink:#161616;--mute:#6d6a63}
+body{background:var(--paper);color:var(--ink);font-family:"Avenir Next","Helvetica Neue",sans-serif;padding:56px 44px 96px}
+.wrap{max-width:1260px;margin:0 auto}
+.kick{font:500 12px ui-monospace,Menlo,monospace;color:var(--mute);letter-spacing:.04em}
+h1{font-family:"New York",ui-serif,Georgia,serif;font-weight:600;font-size:44px;letter-spacing:-.02em;margin:8px 0 10px}
+.lede{font-size:16px;line-height:1.55;max-width:820px;color:#3b3934}
+h2.sec{font-family:"New York",ui-serif,serif;font-size:26px;font-weight:600;margin:52px 0 14px}
+.sub{font-size:14px;color:var(--mute);margin:-6px 0 18px;max-width:820px;line-height:1.5}
+
+/* reference board */
+.ref{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#cfccc4;border:1px solid #cfccc4;border-radius:4px;overflow:hidden}
+.ref div{background:#f7f6f2;padding:14px 14px 16px;font-size:12.5px;line-height:1.45}
+.ref b{display:block;font-size:14px;margin-bottom:4px}
+.ref .best{color:#2c2b28}
+.ref .gap{margin-top:8px;color:#9a3b1b}
+.ref .gap:before{content:"gap  ";font:600 10px ui-monospace,Menlo,monospace;color:#9a3b1b}
+.truths{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.truths div{background:#161616;color:#ecebe6;padding:16px 18px;border-radius:4px;font-size:13.5px;line-height:1.5}
+.truths b{display:block;font:600 11px ui-monospace,Menlo,monospace;color:#f0a040;margin-bottom:6px;letter-spacing:.04em}
+
+/* directions */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px}
+.dir{background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.05),0 16px 40px -26px rgba(0,0,0,.45)}
+.stage{height:470px;position:relative;overflow:hidden}
+.cap{padding:20px 22px 24px}
+.cap .n{font:500 11px ui-monospace,Menlo,monospace;color:#8a877f}
+.cap h3{font-family:"New York",ui-serif,serif;font-size:24px;font-weight:600;margin:3px 0 4px}
+.cap .thesis{font-size:14.5px;line-height:1.5;color:#2a2925;margin-bottom:10px}
+.cap dl{display:grid;grid-template-columns:92px 1fr;gap:5px 12px;font-size:12.8px;line-height:1.45}
+.cap dt{color:#8a877f;font:500 11px ui-monospace,Menlo,monospace;padding-top:2px}
+.cap dd{color:#3b3934}
+.pill{display:inline-block;font:600 10.5px "Avenir Next",sans-serif;padding:3px 9px;border-radius:20px;background:#161616;color:#fff;margin-left:8px;vertical-align:4px}
+
+/* A: Proof — Teenage Engineering instrument */
+.A{background:#d7d5cf;display:grid;place-items:center}
+.A .dev{width:560px;height:390px;background:#ebe9e3;border-radius:18px;box-shadow:inset 0 -6px 0 #c9c6bd,0 26px 40px -28px #000;padding:20px;display:grid;grid-template-columns:200px 1fr;gap:18px;font-family:ui-monospace,Menlo,monospace}
+.A .cam{background:#1b1b1b;border-radius:10px;position:relative;overflow:hidden}
+.A .cam .fig{position:absolute;left:50%;bottom:0;width:120px;height:150px;margin-left:-60px;background:radial-gradient(circle at 50% 22%,#5b5b5b 0 22%,transparent 23%),radial-gradient(ellipse at 50% 100%,#3e3e3e 0 60%,transparent 61%)}
+.A .cam .rec{position:absolute;left:10px;top:10px;color:#ff5b1f;font-size:10px}
+.A .cam .t{position:absolute;right:10px;top:10px;color:#9a9a9a;font-size:10px}
+.A .cam .meter{position:absolute;left:10px;right:10px;bottom:10px;height:4px;background:#333;border-radius:2px}
+.A .cam .meter i{display:block;width:64%;height:100%;background:#ff5b1f;border-radius:2px}
+.A .right{display:flex;flex-direction:column}
+.A .lbl{font-size:10px;color:#77746c;letter-spacing:.06em}
+.A .words{margin-top:10px;font-family:"Avenir Next",sans-serif;font-size:25px;line-height:1.5;font-weight:500}
+.A .w{padding:0 2px;border-bottom:3px solid #161616}
+.A .w.mid{border-bottom:3px dotted #f0a040}
+.A .w.low{background:#ffd9c7;border-bottom:3px solid #ff5b1f}
+.A .alt{margin-top:10px;display:flex;gap:6px;font-size:11px}
+.A .alt span{border:1px solid #161616;border-radius:14px;padding:4px 10px}
+.A .alt span.on{background:#161616;color:#ebe9e3}
+.A .gl{margin-top:12px;font-size:10.5px;color:#77746c}
+.A .keys{margin-top:auto;display:flex;gap:10px}
+.A .key{flex:1;height:54px;border-radius:10px;background:#f6f5f1;box-shadow:inset 0 -4px 0 #cfccc3;display:grid;place-items:center;font-size:11px}
+.A .key.go{background:#ff5b1f;color:#fff;box-shadow:inset 0 -4px 0 #c9430f}
+
+/* B: Our Words — scrapbook dictionary */
+.B{background:#f3efe6}
+.B .top{position:absolute;left:28px;right:28px;top:24px;display:flex;justify-content:space-between;align-items:baseline}
+.B .top h4{font-family:"Hoefler Text",Georgia,serif;font-size:30px;font-weight:400}
+.B .top h4 i{font-family:"Bradley Hand","Noteworthy",cursive;font-style:normal;color:#b24a2a}
+.B .top small{font-size:12px;color:#7d7668}
+.B .cards{position:absolute;left:28px;right:28px;top:84px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.B .c{background:#fff;border-radius:4px;padding:8px;box-shadow:0 1px 0 #ddd5c3,0 10px 18px -16px #6b5532}
+.B .c .v{height:92px;border-radius:3px;position:relative}
+.B .c .v:after{content:"";position:absolute;left:50%;bottom:0;width:54px;height:66px;margin-left:-27px;background:radial-gradient(circle at 50% 24%,rgba(0,0,0,.22) 0 22%,transparent 23%),radial-gradient(ellipse at 50% 100%,rgba(0,0,0,.18) 0 60%,transparent 61%)}
+.B .c .w{font-family:"Bradley Hand","Noteworthy",cursive;font-size:19px;margin-top:6px;color:#2a241b}
+.B .c .by{font-size:10.5px;color:#8b8373}
+.B .c.big{grid-column:span 2;grid-row:span 2}
+.B .c.big .v{height:232px}
+.B .c.big .w{font-size:28px}
+.B .tape{position:absolute;width:56px;height:16px;background:rgba(240,200,110,.6);top:-7px;left:50%;margin-left:-28px;transform:rotate(-3deg)}
+.B .c{position:relative}
+.B .bar{position:absolute;left:28px;right:28px;bottom:20px;display:flex;gap:10px;align-items:center;font-size:12.5px;color:#5e5748}
+.B .bar span.go{margin-left:auto;background:#b24a2a;color:#fff;padding:8px 14px;border-radius:20px}
+
+/* C: Intake — civic form */
+.C{background:#f4f5f2;font-family:"Avenir Next",sans-serif}
+.C .head{position:absolute;left:0;right:0;top:0;height:52px;background:#fff;border-bottom:1px solid #dfe2dc;display:flex;align-items:center;padding:0 24px;gap:12px;font-size:13px}
+.C .head .logo{width:22px;height:22px;border-radius:50%;background:#1f6b52}
+.C .head .h{margin-left:auto;color:#1f6b52;font-weight:600}
+.C .form{position:absolute;left:24px;top:72px;width:330px}
+.C .q{font-size:11px;color:#6e766f;letter-spacing:.04em}
+.C .field{background:#fff;border:1px solid #dfe2dc;border-radius:8px;padding:12px 14px;margin:6px 0 14px;font-size:15px}
+.C .field.on{border:2px solid #1f6b52;box-shadow:0 0 0 4px rgba(31,107,82,.12)}
+.C .field .src{display:block;font-size:10.5px;color:#1f6b52;margin-top:4px}
+.C .field.empty{color:#a3aaa3}
+.C .side{position:absolute;right:24px;top:72px;width:230px}
+.C .vid{height:210px;background:#20262a;border-radius:10px;position:relative}
+.C .vid:after{content:"";position:absolute;left:50%;bottom:0;width:110px;height:140px;margin-left:-55px;background:radial-gradient(circle at 50% 22%,#4f5a5f 0 22%,transparent 23%),radial-gradient(ellipse at 50% 100%,#3a4347 0 60%,transparent 61%)}
+.C .vid span{position:absolute;left:10px;top:10px;color:#9fe0c4;font-size:11px}
+.C .human{margin-top:12px;border:1.5px solid #20262a;border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.4}
+.C .human b{display:block;font-size:13px}
+.C .prog{position:absolute;left:24px;bottom:22px;display:flex;gap:6px}
+.C .prog i{width:36px;height:4px;border-radius:2px;background:#dfe2dc}
+.C .prog i.d{background:#1f6b52}
+
+/* D: Two Chairs — table mode */
+.D{background:#111}
+.D .phone{position:absolute;left:50%;top:50%;width:300px;height:430px;margin:-215px 0 0 -150px;background:#f5f1ea;border-radius:34px;overflow:hidden;box-shadow:0 0 0 8px #2a2a2a}
+.D .half{height:50%;padding:22px 22px;position:relative}
+.D .half.them{transform:rotate(180deg);background:#efe8dc}
+.D .who{font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#8a7f6c}
+.D .say{font-family:"New York",ui-serif,serif;font-size:24px;line-height:1.22;margin-top:8px;color:#1d1a15}
+.D .say .soft{color:#b9ad97}
+.D .mid{position:absolute;left:0;right:0;top:50%;height:0;border-top:1px solid #d6ccb8}
+.D .dot{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#1d1a15;color:#f5f1ea;display:grid;place-items:center;font:600 10px ui-monospace,Menlo,monospace}
+.D .hint{position:absolute;left:22px;bottom:18px;font-size:11px;color:#8a7f6c}
+.D .note{position:absolute;left:24px;bottom:22px;width:120px;line-height:1.5;color:#777;font:500 11px ui-monospace,Menlo,monospace}
+
+/* E: Notice Board — signed bulletins */
+.E{background:#e4e0d4}
+.E .sheet{position:absolute;left:34px;right:34px;top:26px;bottom:26px;background:#fbfaf5;box-shadow:0 18px 30px -24px #4a3f22;display:grid;grid-template-columns:1fr 210px}
+.E .txt{padding:24px 26px;font-family:"Hoefler Text",Georgia,serif}
+.E .mast{font:600 10.5px "Avenir Next",sans-serif;letter-spacing:.12em;color:#7b2f2f;border-bottom:2px solid #161616;padding-bottom:8px}
+.E h4{font-size:30px;font-weight:400;line-height:1.1;margin:14px 0 10px}
+.E p{font-size:14.5px;line-height:1.5;color:#34312a}
+.E .cue{background:#fff3b0}
+.E .sig{background:#1b1b1b;position:relative}
+.E .sig:after{content:"";position:absolute;left:50%;top:70px;width:120px;height:160px;margin-left:-60px;background:radial-gradient(circle at 50% 22%,#5a5650 0 22%,transparent 23%),radial-gradient(ellipse at 50% 100%,#45413c 0 60%,transparent 61%)}
+.E .sig .lab{position:absolute;left:12px;top:12px;color:#e8e2d2;font:500 10px ui-monospace,Menlo,monospace}
+.E .sig .ask{position:absolute;left:12px;right:12px;bottom:12px;background:#fbfaf5;color:#161616;font-size:12px;padding:9px 10px;border-radius:4px;line-height:1.35}
+.E .sig .ask b{display:block}
+.E .stampx{position:absolute;right:236px;bottom:40px;font:600 11px ui-monospace,Menlo,monospace;color:#7b2f2f;border:2px solid #7b2f2f;padding:5px 8px;transform:rotate(-5deg)}
+
+/* F: Rehearse — before the hard conversation */
+.F{background:#0f1a1f;color:#e6efe9;font-family:"Avenir Next",sans-serif}
+.F .col{position:absolute;top:28px;bottom:28px}
+.F .l{left:28px;width:250px}
+.F .r{left:300px;right:28px}
+.F .ctx{font:500 11px ui-monospace,Menlo,monospace;color:#7fb7a3}
+.F h4{font-family:"New York",ui-serif,serif;font-size:28px;font-weight:500;line-height:1.15;margin:8px 0 16px}
+.F .steps div{padding:10px 0;border-top:1px solid #23343b;font-size:13px;color:#9fb5ad}
+.F .steps div.on{color:#e6efe9}
+.F .steps div b{font:500 10px ui-monospace,Menlo,monospace;color:#7fb7a3;margin-right:8px}
+.F .card{background:#162730;border-radius:10px;padding:16px 18px;margin-bottom:12px}
+.F .card .k{font:500 10px ui-monospace,Menlo,monospace;color:#7fb7a3;margin-bottom:6px}
+.F .card .v{font-size:17px;line-height:1.4}
+.F .card .v s{color:#d9826b;text-decoration-thickness:2px}
+.F .card .v u{text-decoration:none;background:rgba(127,183,163,.22);padding:0 3px;border-radius:3px}
+.F .meter{display:flex;gap:4px;margin-top:10px}
+.F .meter i{flex:1;height:6px;border-radius:3px;background:#23343b}
+.F .meter i.f{background:#7fb7a3}
+.F .row{display:flex;gap:10px}
+.F .row span{flex:1;text-align:center;border:1px solid #2f4750;border-radius:8px;padding:10px 0;font-size:12.5px}
+.F .row span.go{background:#e6efe9;color:#0f1a1f;border-color:#e6efe9}
+
+.foot{margin-top:46px;font-size:12.5px;color:var(--mute);line-height:1.6;max-width:900px}
+</style>
+</head>
+<body><div class="wrap">
+
+<div class="kick">IRIS 5 · ROUND 2 · 19 DEC 2026 · SAMPLE DATA</div>
+<h1>Six directions, each built to beat the top 10</h1>
+<p class="lede">I studied the 10 products people use most for sign language and Deaf access today. Each direction below takes on a gap none of them close. Every one keeps the Deaf user in charge and offers a human interpreter wherever the stakes are high.</p>
+
+<h2 class="sec">The reference board</h2>
+<p class="sub">Each product's best move, and the gap it leaves. Sources and confidence levels are in the research notes.</p>
+<div class="ref">
+  <div><b>Google sign-to-text</b><span class="best">Sign anywhere you'd type; the video stays on the phone. Deaf-led advisory group.</span><div class="gap">Doesn't show which words it's unsure of. Rare signs and names fail.</div></div>
+  <div><b>NVIDIA Signs</b><span class="best">An avatar shows the sign, then the webcam checks your attempt. Multiple Webby winner.</span><div class="gap">100 generic signs. Ignores the face.</div></div>
+  <div><b>Lingvano</b><span class="best">Deaf teachers on every lesson; live practice groups.</span><div class="gap">Paywall. Thin past the basics.</div></div>
+  <div><b>The ASL App</b><span class="best">Deaf-made. Scrub a sign like a video timeline; slow mode.</span><div class="gap">It's a library. It never listens back.</div></div>
+  <div><b>PopSign</b><span class="best">A game for hearing parents, redesigned by Deaf students.</span><div class="gap">Fixed vocabulary, not your family's words.</div></div>
+  <div><b>Hand Talk</b><span class="best">A 360° avatar you can export as a GIF.</span><div class="gap">Fingerspells whole sentences. Feels cartoonish.</div></div>
+  <div><b>Signapse</b><span class="best">Photoreal signers on UK rail notices.</span><div class="gap">Broadcast only. You can't reply.</div></div>
+  <div><b>Ava</b><span class="best">Group captions with a human-checked tier.</span><div class="gap">Speech only. Weak UX.</div></div>
+  <div><b>Rylo</b><span class="best">Captioned calls on your own number.</span><div class="gap">You type replies. No signing.</div></div>
+  <div><b>Convo Call</b><span class="best">Deaf-owned relay with a Deaf business directory.</span><div class="gap">You wait for an interpreter. Built for calls, not counters.</div></div>
+</div>
+<div class="truths">
+  <div><b>REJECTED</b>Avatars or AI sold as a replacement for interpreters. Gloves. Tools that serve hearing people's convenience first (WFD/WASLI; SignAloud open letter).</div>
+  <div><b>WANTED</b>Deaf leadership, accuracy that holds up in daily use, and more access rather than a substitute ("Nothing about us without us"; #DeafSafeAI).</div>
+  <div><b>THE GAP NOBODY FILLS</b>Show how sure the machine is, word by word, and let the signer correct it before anything is sent.</div>
+</div>
+
+<h2 class="sec">The six directions</h2>
+<div class="grid">
+
+  <div class="dir">
+    <div class="stage A">
+      <div class="dev">
+        <div class="cam"><div class="fig"></div><span class="rec">● REC</span><span class="t">00:04</span><div class="meter"><i></i></div></div>
+        <div class="right">
+          <div class="lbl">PROOF · WHAT IRIS READ</div>
+          <div class="words"><span class="w">Can</span> <span class="w">we</span> <span class="w mid">move</span> <span class="w">my</span> <span class="w">appointment</span> <span class="w">to</span> <span class="w low">Thursday</span>?</div>
+          <div class="alt"><span class="on">Thursday</span><span>Tuesday</span><span>re-sign ↺</span></div>
+          <div class="gl">GLOSSARY · 14 personal signs · "Dr Mehta" = your name sign</div>
+          <div class="keys"><div class="key">SLOW</div><div class="key">CLEAR</div><div class="key go">SEND ↗</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="cap">
+      <div class="n">A</div>
+      <h3>Proof <span class="pill">recommended</span></h3>
+      <p class="thesis">An ASL keyboard for any message, built around one promise: nothing goes out until you approve it.</p>
+      <dl>
+        <dt>BEATS</dt><dd>Google sign-to-text. Each word shows how sure Iris is. You fix a word by tapping it or signing it again. Your name signs teach it the words it would otherwise miss.</dd>
+        <dt>LOOK</dt><dd>A Teenage-Engineering-style instrument: warm grey, monospace labels, one orange signal, and a physical-feeling send key.</dd>
+        <dt>DEMO</dt><dd>Judges sign one sentence, fix one word, and press send to email or SMS.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="dir">
+    <div class="stage B">
+      <div class="top"><h4>Our Words <i>— the Patel family</i></h4><small>42 signs · 9 recorded by Aanya</small></div>
+      <div class="cards">
+        <div class="c big"><span class="tape"></span><div class="v" style="background:#f4d9c6"></div><div class="w">"Oreo" (our dog)</div><div class="by">name sign · recorded by Aanya, 7</div></div>
+        <div class="c"><div class="v" style="background:#d9e6dc"></div><div class="w">bath time</div><div class="by">avatar · you've practised it 3 times</div></div>
+        <div class="c"><div class="v" style="background:#e3dcef"></div><div class="w">Nani</div><div class="by">name sign · Aanya</div></div>
+        <div class="c"><div class="v" style="background:#f2e6c2"></div><div class="w">swimming</div><div class="by">avatar</div></div>
+        <div class="c"><div class="v" style="background:#dbe3ee"></div><div class="w">too loud?</div><div class="by">new tonight</div></div>
+      </div>
+      <div class="bar">Tonight: 3 words from Aanya's day <span class="go">Practise with Iris</span></div>
+    </div>
+    <div class="cap">
+      <div class="n">B</div>
+      <h3>Our Words</h3>
+      <p class="thesis">A family's own sign dictionary. The Deaf child records the family's name signs, the avatar fills the gaps, and parents practise the words their child actually uses.</p>
+      <dl>
+        <dt>BEATS</dt><dd>NVIDIA Signs and PopSign. They teach 100 generic signs; this teaches your dog's name, your grandmother, and bath time. It never invents a name sign.</dd>
+        <dt>LOOK</dt><dd>A family scrapbook laid out as Are.na-style cards, with tape, handwriting, and who signed each one.</dd>
+        <dt>DEMO</dt><dd>A parent signs "bath time" and Iris confirms it. Then the child's own name-sign card plays.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="dir">
+    <div class="stage C">
+      <div class="head"><span class="logo"></span>Riverside Community Clinic · Check-in <span class="h">ASL</span></div>
+      <div class="form">
+        <div class="q">REASON FOR VISIT</div>
+        <div class="field">Sore throat for three days, worse at night.<span class="src">signed · you confirmed</span></div>
+        <div class="q">ALLERGIES</div>
+        <div class="field on">Penicillin — I get a rash.<span class="src">signed · tap to check</span></div>
+        <div class="q">PREFERRED CONTACT</div>
+        <div class="field empty">Sign your answer…</div>
+      </div>
+      <div class="side">
+        <div class="vid"><span>● signing · field 2 of 5</span></div>
+        <div class="human"><b>Want a human interpreter?</b>One tap tells the front desk to book one. This form is for check-in only.</div>
+      </div>
+      <div class="prog"><i class="d"></i><i class="d"></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="cap">
+      <div class="n">C</div>
+      <h3>Intake</h3>
+      <p class="thesis">Sign your answers into any form, field by field. Staff get clean English. A human interpreter is always one tap away.</p>
+      <dl>
+        <dt>BEATS</dt><dd>Ava and Rylo, which only handle speech. Nobody does signing into a form. It stays deliberately low-stakes: check-in, not consent.</dd>
+        <dt>LOOK</dt><dd>Calm civic design: plain fields, clinic green, a confirmation under every answer.</dd>
+        <dt>DEMO</dt><dd>A judge fills a 5-field check-in in ASL, and the staff view gets a print-ready summary.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="dir">
+    <div class="stage D">
+      <div class="note">PHONE FLAT ON THE TABLE · SEEN FROM ABOVE</div>
+      <div class="phone">
+        <div class="half them"><div class="who">THEY SAID · SPOKEN</div><div class="say">Sure — do you want the window seat? <span class="soft">It's a bit quieter.</span></div></div>
+        <div class="mid"></div>
+        <div class="half"><div class="who">YOU SIGNED · CHECKED</div><div class="say">Window, please. Is there a table near a plug?</div><div class="hint">Avatar signs their reply on your half</div></div>
+        <div class="dot">ASL</div>
+      </div>
+    </div>
+    <div class="cap">
+      <div class="n">D</div>
+      <h3>Two Chairs</h3>
+      <p class="thesis">Put the phone flat between you. Each person reads their own half the right way up: speech becomes text for the Deaf person, signs become text for the hearing one.</p>
+      <dl>
+        <dt>BEATS</dt><dd>Convo Call: no waiting for an interpreter in a café or shop. Like Google Translate's conversation mode, but for ASL, with Proof's checking step built in.</dd>
+        <dt>LOOK</dt><dd>Apple Journal calm: serif type and two warm paper tones, one per chair.</dd>
+        <dt>DEMO</dt><dd>Two people at a table order coffee. The film is shot from above.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="dir">
+    <div class="stage E">
+      <div class="sheet">
+        <div class="txt">
+          <div class="mast">MAPLE STREET ELEMENTARY · NOTICES</div>
+          <h4>Early pick-up on Friday, 1:30 pm</h4>
+          <p>School closes early for staff training. <span class="cue">Buses leave at 1:15.</span> After-care runs as normal until 6 pm. Questions? Sign them below and we'll answer in ASL by tomorrow.</p>
+        </div>
+        <div class="sig"><span class="lab">SIGNED · IRIS AVATAR</span><div class="ask"><b>Ask in ASL ↺</b>or request a human signer</div></div>
+      </div>
+      <div class="stampx">SIGNED IN 40 S</div>
+    </div>
+    <div class="cap">
+      <div class="n">E</div>
+      <h3>Notice Board</h3>
+      <p class="thesis">Schools and clinics paste a notice and publish it signed, with captions and a link. Deaf parents can sign a question back.</p>
+      <dl>
+        <dt>BEATS</dt><dd>Signapse, which broadcasts one way only; here parents can reply. It stays within WFD's guidance: pre-written, low-stakes content with a human signer on request.</dd>
+        <dt>LOOK</dt><dd>A printed school bulletin: serif headline, a highlighter on key times, the signer framed like a photograph.</dd>
+        <dt>DEMO</dt><dd>Paste a notice, get a signed page in 40 s, and a parent signs a question back.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="dir">
+    <div class="stage F">
+      <div class="col l">
+        <div class="ctx">REHEARSE · JOB INTERVIEW · TUE 10:00</div>
+        <h4>Say it once here, before you say it there.</h4>
+        <div class="steps">
+          <div><b>01</b>Tell me about yourself</div>
+          <div class="on"><b>02</b>Why this role?</div>
+          <div><b>03</b>A time you disagreed</div>
+          <div><b>04</b>Your questions for us</div>
+        </div>
+      </div>
+      <div class="col r">
+        <div class="card"><div class="k">HOW YOUR ANSWER READ IN ENGLISH</div><div class="v">I like <s>build</s> <u>building</u> tools that people use every day, and your team ships fast.</div><div class="meter"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div></div>
+        <div class="card"><div class="k">THE INTERVIEWER MIGHT ASK NEXT · AVATAR SIGNS IT</div><div class="v">"What would you change about our product?"</div></div>
+        <div class="row"><span>Sign it again</span><span>Save this answer</span><span class="go">Next question</span></div>
+      </div>
+    </div>
+    <div class="cap">
+      <div class="n">F</div>
+      <h3>Rehearse</h3>
+      <p class="thesis">Practise a high-stakes conversation in private first, whether an interview, a doctor's visit or a landlord, and see how your signing reads in English before it counts.</p>
+      <dl>
+        <dt>BEATS</dt><dd>Lingvano and The ASL App are built for hearing learners. This one is for Deaf adults preparing for the real thing. It never stands in for the interpreter on the day.</dd>
+        <dt>LOOK</dt><dd>A quiet night-mode coaching studio: deep teal, serif questions, a gentle measure of how clear the answer was.</dd>
+        <dt>DEMO</dt><dd>A judge answers "Why this role?" in ASL, sees the English, and the avatar asks a follow-up.</dd>
+      </dl>
+    </div>
+  </div>
+
+</div>
+
+<p class="foot">Common to all six: Deaf testers credited in the film and the README (we must recruit them, and I won't fake that). Video is processed only for translation and never stored. A human-interpreter option appears wherever stakes rise. Built as a web app on Cloudflare: Sign-Speak WebRTC for live signing, the avatar API for replies. Judges can try every one in their browser through 5 Jan.</p>
+</div></body></html>
