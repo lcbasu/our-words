@@ -52,6 +52,7 @@ export function CardArt({ card, family, poster }: { card: Card; family: Family |
 export function SignVideo({ card, family, autoPlay = false }: { card: Card; family: Family | null; autoPlay?: boolean }) {
   const [src, setSrc] = useState<string | null>(null);
   const [state, setState] = useState<"loading" | "ready" | "placeholder" | "demo" | "error">("loading");
+  const [reason, setReason] = useState("");
   const [message, setMessage] = useState("");
   const tracks = useRef<string | null>(null);
 
@@ -78,7 +79,10 @@ export function SignVideo({ card, family, autoPlay = false }: { card: Card; fami
           url = v.url;
           setSrc(v.url);
           setState("ready");
-        } else setState("demo");
+        } else {
+          setReason(v.reason);
+          setState("demo");
+        }
       } catch (err) {
         if ((err as DOMException)?.name === "AbortError") return;
         setMessage(err instanceof FriendlyError ? err.message : "The avatar video didn't load.");
@@ -129,7 +133,11 @@ export function SignVideo({ card, family, autoPlay = false }: { card: Card; fami
         <div class="placeholder-art">
           <div>
             <p class="note-hand">The Sign-Speak avatar signs "{card.word}" here.</p>
-            <p class="small">Placeholder. Avatar videos play once the Sign-Speak API key is connected.</p>
+            <p class="small">
+              {reason === "no_credits"
+                ? "Placeholder. The avatar is out of credits right now; this word plays once credits are topped up."
+                : "Placeholder. Avatar videos play once the Sign-Speak API key is connected."}
+            </p>
           </div>
         </div>
       )}

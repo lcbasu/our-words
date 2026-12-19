@@ -66,15 +66,18 @@ describe("/api/recognize in demo mode", () => {
 });
 
 describe("/api/recognize live budget", () => {
-  it("stops paid calls once the daily budget is spent", async () => {
+  it("stops paid calls once the daily budget is spent, and says the answer is canned", async () => {
     const kv = new MemoryKV();
     const env: Env = { SIGN_SPEAK_API_KEY: "k", CACHE: kv, RECOGNIZE_DAILY_LIMIT: "1" };
-    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ id: "slrtx_9", status: "queued" }), { status: 202 })));
-    const make = () => new Request("https://x", { method: "POST", headers: { "x-video-type": "video/mp4" }, body: "AAAA" });
-    expect((await recognize(ctx(env, make()))).status).toBe(202);
-    const second = await recognize(ctx(env, make()));
-    expect(second.status).toBe(503);
-    expect(((await second.json()) as any).error.code).toBe("daily_budget");
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ id: "slrtx_9", status: "queued" }), { status: 202 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const make = () => new Request("https://x", { method: "POST", headers: { "x-video-type": "video/mp4", "x-target": "milk" }, body: "AAAA" });
+    const first = (await (await recognize(ctx(env, make()))).json()) as any;
+    expect(first).toMatchObject({ id: "slrtx_9", adapter: "live" });
+    const second = (await (await recognize(ctx(env, make()))).json()) as any;
+    expect(second.adapter).toBe("demo");
+    expect(second.fallback).toMatch(/canned sample/);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -132,5 +135,27 @@ describe("helpers", () => {
     expect(await takeBudget(env, "avatar", 2)).toBe(true);
     expect(await takeBudget(env, "avatar", 2)).toBe(true);
     expect(await takeBudget(env, "avatar", 2)).toBe(false);
+  });
+});
+
+describe("when the live account is out of credits", () => {
+  it("falls back to a labelled canned reading instead of breaking practice", async () => {
+    const env: Env = { SIGN_SPEAK_API_KEY: "k", CACHE: new MemoryKV() };
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ error: { code: "insufficient_credits" } }), { status: 402 })));
+    const req = new Request("https://x", { method: "POST", headers: { "x-video-type": "video/mp4", "x-target": "milk", "x-attempt": "2" }, body: "AAAA" });
+    const res = await recognize(ctx(env, req));
+    expect(res.status).toBe(202);
+    const body = (await res.json()) as any;
+    expect(body.adapter).toBe("demo");
+    expect(body.fallback).toMatch(/canned sample/);
+    const r = await poll(ctx(env, new Request(`https://x/api/recognize/${body.id}`), { id: body.id }));
+    expect(await r.json()).toMatchObject({ status: "done", text: "milk", adapter: "demo" });
+  });
+
+  it("shows the avatar placeholder instead of an error", async () => {
+    const env: Env = { SIGN_SPEAK_API_KEY: "k", CACHE: new MemoryKV() };
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ error: { code: "insufficient_credits" } }), { status: 402 })));
+    const res = await avatar(ctx(env, new Request("https://x/api/avatar?word=milk")));
+    expect(await res.json()).toEqual({ status: "unavailable", reason: "no_credits" });
   });
 });

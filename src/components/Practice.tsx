@@ -27,6 +27,7 @@ export function Practice({ state, cardId }: { state: AppState; cardId?: string }
   const [count, setCount] = useState(3);
   const [said, setSaid] = useState("");
   const [result, setResult] = useState<MatchResult | null>(null);
+  const [fallback, setFallback] = useState("");
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(1);
   const [done, setDone] = useState<{ word: string; verdict: string }[]>([]);
@@ -77,6 +78,7 @@ export function Practice({ state, cardId }: { state: AppState; cardId?: string }
       const reading = await recognize(blob, card.word, attempt, abort.current.signal);
       const r = matchSign(card.word, reading.text, card.alsoReads);
       setResult(r);
+      setFallback(reading.fallback ?? "");
       setStep("result");
       setAttempt((a) => a + 1);
       await logPractice(card.id, r.heard, r.verdict, reading.adapter);
@@ -169,6 +171,7 @@ export function Practice({ state, cardId }: { state: AppState; cardId?: string }
             <p class="head">{fb.headline}</p>
             <p>{fb.detail}</p>
           </div>
+          {fallback && <p class="demo-note" data-testid="fallback-note">{fallback}</p>}
           <h3 class="sec">Here's {reference}</h3>
           <SignVideo card={card} family={family} autoPlay />
           <div class="row" style={{ marginTop: 14 }}>

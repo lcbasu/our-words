@@ -48,7 +48,15 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     if (!(await takeBudget(env, "avatar", limitOf(env.AVATAR_DAILY_LIMIT, 40)))) {
       throw new ApiError(503, "daily_budget", "New avatar words are paused for today. Words already made still play.");
     }
-    const started = await adapter.startAvatar(word);
+    let started: Awaited<ReturnType<typeof adapter.startAvatar>>;
+    try {
+      started = await adapter.startAvatar(word);
+    } catch (err) {
+      if (err instanceof ApiError && ["insufficient_credits", "account_suspended", "quota_exceeded"].includes(err.code)) {
+        return json({ status: "unavailable", reason: "no_credits" });
+      }
+      throw err;
+    }
     if ("unavailable" in started) return json({ status: "unavailable" });
     await env.CACHE.put(JOB_PREFIX + word, started.id, { expirationTtl: 60 * 60 * 24 });
     return json({ status: "pending" }, 202);
