@@ -435,9 +435,9 @@ table.trk th{font-size:12px;white-space:normal;vertical-align:bottom}table.trk t
 <div class="wrap">
 
 <header>
-  <div class="kicker">Our Words · IRIS 5 hackathon · version 2 · 19 December 2026</div>
+  <div class="kicker">Our Words · IRIS 5 hackathon · version 3 · 20 December 2026</div>
   <h1>Our Words: a family's <mark>own sign dictionary</mark></h1>
-  <p class="lede">Built, tested and live at our-words.pages.dev with real IRIS 5 readings and 6 cached avatar words; the film and Deaf signers are Lokesh's.</p>
+  <p class="lede">Built, tested and live at our-words.pages.dev with real IRIS 5 readings and 6 cached avatar words; the 2:39 film is made (film/); Lokesh uploads it and submits.</p>
   <nav class="toc2">
     <a href="#method">Today → going forward</a>
     <a href="#mock">Screens</a>
@@ -651,7 +651,7 @@ flowchart LR
 <script>
 (function () {
   // Task tracker data. Statuses: To do, In progress, Needs your decision, Blocked, Done, Moved.
-  var UPDATED = "19 December 2026, 18:10 IST";
+  var UPDATED = "20 December 2026, 12:30 IST";
   var STAGES = [
     { k: "now", label: "Build" },
     { k: "next", label: "Before 31 Dec" },
@@ -685,10 +685,10 @@ flowchart LR
       what: "bath time, milk, swimming, more, sleep, all done.", why: "Judges never wait (D-4).", how: "Open each card once on production.", done: "Done: 6 MP4s in KV (0.5 to 1 s each), Slow button added.", ref: "" },
     { id: 13, s: "decide", st: "To do", size: "M", t: "Recruit Deaf signers and testers",
       what: "Also one real Deaf signer practising on a phone, to confirm 6 s, signed-twice clips read well. Real recordings for the Patels' name signs, and Deaf testers credited.", why: "No faked signing; Deaf-community impact is 30% of the score.", how: "Lokesh sources; replace placeholders via Add recording.", done: "Credited in README and the film.", ref: "" },
-    { id: 14, s: "decide", st: "To do", size: "M", t: "Film, 3 minutes or less",
-      what: "A parent practises 3 words; Aanya's name-sign card plays.", why: "Demo is 10% of the score.", how: "Outline in docs/submission.html.", done: "Uploaded, link in the submission.", ref: "docs/submission.html" },
+    { id: 14, s: "decide", st: "In progress", size: "M", t: "Film, 3 minutes or less",
+      what: "2:39 captions-first film: the live app, two real IRIS 5 readings, the name-sign rule, the avatar's place.", why: "Demo is 10% of the score.", how: "film/: capture.mjs (live site), film.html/film.js (scenes), music.py (score), render.mjs, build.sh.", done: "Made: film/out/our-words-film-upload.mp4. Left: Lokesh uploads it unlisted to YouTube.", ref: "docs/submission.html#film" },
     { id: 15, s: "decide", st: "To do", size: "S", t: "Submit written answers by 31 Dec, 23:59 ET",
-      what: "What's new, endpoints used, technical verification.", why: "Required deliverable.", how: "Draft in docs/submission.html.", done: "Submitted.", ref: "docs/submission.html" }
+      what: "Every form field, final and within the 1,000-character limits.", why: "Required deliverable.", how: "Final answers in docs/submission.html.", done: "Submitted.", ref: "docs/submission.html" }
   ];
   var stageLabel = {}; STAGES.forEach(function (s) { stageLabel[s.k] = s.label; });
   var fStage = null, fStatus = null, open = {};

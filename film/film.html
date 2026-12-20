@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Our Words · film</title>
+<style>
+@font-face { font-family: "Fraunces"; font-weight: 400; src: url(../node_modules/@fontsource/fraunces/files/fraunces-latin-400-normal.woff2); }
+@font-face { font-family: "Fraunces"; font-weight: 600; src: url(../node_modules/@fontsource/fraunces/files/fraunces-latin-600-normal.woff2); }
+@font-face { font-family: "Fraunces"; font-weight: 400; font-style: italic; src: url(../node_modules/@fontsource/fraunces/files/fraunces-latin-400-italic.woff2); }
+@font-face { font-family: "Caveat"; font-weight: 500; src: url(../node_modules/@fontsource/caveat/files/caveat-latin-500-normal.woff2); }
+@font-face { font-family: "Caveat"; font-weight: 700; src: url(../node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2); }
+:root {
+  --paper: #f3efe6; --paper-deep: #e9e2d3; --card: #fffdf8; --ink: #2a241b; --ink-soft: #4d4537; --mute: #6f6758;
+  --line: #ddd5c3; --accent: #b24a2a; --ok: #3d6b4a; --tape: rgba(232,190,104,.7);
+  --serif: "Fraunces", Georgia, serif; --hand: "Caveat", cursive; --sans: "Avenir Next", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+body { color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; inset: 0; overflow: hidden; background: var(--paper); }
+.layer { position: absolute; inset: 0; opacity: 0; will-change: opacity, transform; }
+.grain { position: absolute; inset: 0; pointer-events: none; z-index: 50; opacity: .07; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .18  0 0 0 1 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+.vignette { position: absolute; inset: 0; pointer-events: none; z-index: 49; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(120,95,60,.16) 100%); }
+.hand { font-family: var(--hand); color: var(--accent); }
+.serif { font-family: var(--serif); }
+
+/* Centred cards */
+.center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.big { font-family: var(--serif); font-weight: 600; font-size: 96px; line-height: 1.08; letter-spacing: -.01em; }
+.big-hand { font-family: var(--hand); font-weight: 700; font-size: 104px; color: var(--accent); line-height: 1.05; }
+.mid { font-family: var(--serif); font-weight: 400; font-size: 60px; line-height: 1.2; color: var(--ink-soft); }
+.small { font-family: var(--sans); font-size: 26px; color: var(--mute); letter-spacing: .01em; }
+.line { opacity: 0; will-change: opacity, transform; }
+
+/* Product scenes: narrative column + phone */
+#col { position: absolute; left: 150px; top: 0; width: 760px; height: 1080px; z-index: 5; }
+#chapter { position: absolute; left: 0; top: 250px; font-family: var(--hand); font-weight: 700; font-size: 50px; color: var(--accent); opacity: 0; }
+#chapter .n { display: inline-block; width: 52px; height: 52px; border-radius: 50%; border: 2.5px solid var(--accent); text-align: center; line-height: 46px; font-size: 34px; margin-right: 14px; vertical-align: 6px; }
+.cap { position: absolute; left: 0; top: 340px; width: 740px; font-family: var(--serif); font-weight: 600; font-size: 60px; line-height: 1.16; letter-spacing: -.005em; color: var(--ink); opacity: 0; }
+.cap em { font-style: normal; color: var(--accent); }
+.cap small { display: block; margin-top: 26px; font-family: var(--sans); font-weight: 500; font-size: 30px; line-height: 1.4; color: var(--ink-soft); letter-spacing: 0; }
+#foot { position: absolute; left: 150px; bottom: 64px; font-size: 24px; color: var(--mute); z-index: 6; opacity: 0; }
+#foot b { color: var(--ink-soft); font-weight: 600; }
+
+#phoneWrap { position: absolute; left: 1080px; top: 70px; width: 444px; height: 928px; z-index: 4; opacity: 0; transform-origin: 50% 50%; }
+.phone { position: absolute; inset: 0; border-radius: 66px; background: #1f1b16; box-shadow: 0 2px 0 #3a332a inset, 0 40px 80px -30px rgba(70,50,20,.55), 0 18px 30px -18px rgba(70,50,20,.5); }
+.phone::after { content: ""; position: absolute; inset: 3px; border-radius: 63px; border: 1.5px solid rgba(255,255,255,.08); pointer-events: none; }
+.screen { position: absolute; left: 14px; top: 14px; width: 416px; height: 900px; border-radius: 52px; overflow: hidden; background: var(--paper); }
+.screen video { position: absolute; left: 0; top: 0; width: 416px; height: 900px; opacity: 0; }
+.pill { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); width: 110px; height: 30px; border-radius: 20px; background: #1f1b16; z-index: 3; }
+
+.chip { position: absolute; z-index: 8; opacity: 0; background: rgba(255,253,248,.96); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 20px; font-size: 22px; line-height: 1.35; color: var(--ink-soft); box-shadow: 0 14px 28px -18px rgba(70,50,20,.45); }
+.chip b { color: var(--ink); font-weight: 600; }
+#credit { left: 1560px; top: 300px; width: 330px; }
+#credit .tag { display: inline-block; font-size: 17px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+#cut { left: 150px; top: 790px; width: 360px; }
+#cut .ff { font-family: var(--serif); font-weight: 600; color: var(--ink); font-size: 26px; display: block; margin-bottom: 2px; }
+
+#detail { position: absolute; z-index: 9; left: 1000px; top: 250px; width: 820px; overflow: hidden; border-radius: 26px; background: var(--card); box-shadow: 0 50px 90px -40px rgba(70,50,20,.6), 0 0 0 1.5px var(--line); opacity: 0; transform-origin: 50% 50%; }
+#detail video { position: absolute; left: 0; top: 0; }
+
+/* Stat */
+#dots { position: absolute; left: 190px; top: 250px; width: 560px; height: 560px; display: grid; grid-template-columns: repeat(10, 1fr); gap: 14px; }
+#dots i { display: block; border-radius: 50%; background: var(--line); transform: scale(.2); opacity: 0; }
+#dots i.h { background: var(--accent); }
+#dots i.d { background: var(--ink); }
+
+/* Word cards in the gap scene */
+.wcard { position: absolute; width: 330px; height: 300px; background: var(--card); border-radius: 8px; box-shadow: 0 1px 0 var(--line), 0 24px 34px -26px #6b5532; padding: 18px; opacity: 0; }
+.wcard .art { height: 190px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-family: var(--hand); font-size: 40px; color: var(--ink-soft); }
+.wcard .w { font-family: var(--hand); font-weight: 700; font-size: 50px; margin-top: 8px; line-height: 1; }
+.wcard .w span { font-weight: 500; font-size: 34px; color: var(--mute); margin-left: 8px; }
+.wcard.generic { background: #f7f5f0; box-shadow: 0 0 0 1.5px #ddd8cc; }
+.wcard.generic .art { background: #e8e5de; color: #9a9384; font-family: var(--sans); font-size: 28px; letter-spacing: .1em; text-transform: uppercase; }
+.wcard.generic .w { font-family: var(--sans); font-weight: 500; font-size: 40px; color: #8a8373; }
+.tape { position: absolute; top: -14px; left: 50%; width: 110px; height: 30px; margin-left: -55px; background: var(--tape); transform: rotate(-2deg); border-radius: 2px; }
+
+/* Diagram */
+.node { position: absolute; background: var(--card); border-radius: 18px; box-shadow: 0 0 0 1.5px var(--line), 0 24px 40px -30px rgba(70,50,20,.6); padding: 26px 28px; opacity: 0; }
+.node h4 { font-family: var(--serif); font-weight: 600; font-size: 34px; line-height: 1.15; }
+.node p { font-size: 23px; line-height: 1.4; color: var(--ink-soft); margin-top: 8px; }
+.node code { font-family: "SF Mono", Menlo, monospace; font-size: 20px; color: var(--accent); background: #f6eee6; padding: 2px 8px; border-radius: 6px; }
+.node.ext { background: #eef2f8; box-shadow: 0 0 0 1.5px #c9d4e6, 0 24px 40px -30px rgba(40,60,100,.5); }
+.arrow { position: absolute; height: 3px; background: var(--mute); transform-origin: 0 50%; opacity: 0; }
+.arrow::after { content: ""; position: absolute; right: -2px; top: -7px; border-left: 16px solid var(--mute); border-top: 8.5px solid transparent; border-bottom: 8.5px solid transparent; }
+.lab { position: absolute; font-family: var(--hand); font-weight: 700; font-size: 38px; color: var(--accent); opacity: 0; }
+.priv { position: absolute; left: 160px; top: 900px; width: 1600px; display: flex; gap: 22px; opacity: 0; }
+.priv span { flex: 1; text-align: center; padding: 18px 10px; border-radius: 40px; background: var(--paper-deep); font-size: 26px; font-weight: 500; color: var(--ink-soft); }
+
+/* Credits */
+.cred { font-size: 25px; line-height: 1.75; color: var(--ink-soft); text-align: center; }
+.cred b { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 open -->
+  <div class="layer center" id="s-open">
+    <div class="big line" id="o1">Aanya is seven.</div>
+    <div class="big-hand line" id="o2" style="margin-top: 18px">She's Deaf.</div>
+    <div class="mid line" id="o3" style="margin-top: 34px">Everyone else at home is hearing.</div>
+    <div class="small line" id="o4" style="position:absolute; bottom: 70px">The Patels are a sample family. Names and recordings are placeholders.</div>
+  </div>
+
+  <!-- 2 stat -->
+  <div class="layer" id="s-stat">
+    <div id="dots"></div>
+    <div class="small line" id="leg" style="position:absolute; left: 190px; top: 840px; font-size: 24px"><span style="color: var(--accent)">●</span> hearing parents &nbsp;&nbsp; <span style="color: var(--ink)">●</span> a Deaf parent: fewer than 5 in 100</div>
+    <div style="position:absolute; left: 880px; top: 300px; width: 900px">
+      <div class="big line" id="st1" style="font-size: 150px; color: var(--accent); line-height: 1">Over 90%</div>
+      <div class="mid line" id="st2" style="margin-top: 24px; color: var(--ink); font-size: 62px">of Deaf children are born to hearing parents.</div>
+      <div class="small line" id="st3" style="margin-top: 30px; font-size: 24px">Mitchell &amp; Karchmer (2004), <i>Sign Language Studies</i> 4(2): fewer than 5 in 100 Deaf and hard of hearing US students have a Deaf parent.</div>
+    </div>
+    <div class="mid line" id="st4" style="position:absolute; left: 0; right: 0; bottom: 120px; text-align: center; color: var(--ink); font-size: 56px">So the family learns to sign, alongside their child.</div>
+  </div>
+
+  <!-- 3 gap -->
+  <div class="layer" id="s-gap">
+    <div class="mid line" id="g1" style="position:absolute; left:0; right:0; top: 120px; text-align:center; color: var(--ink); font-size: 60px">Sign apps teach everyone the same first words.</div>
+    <div class="mid line" id="g2" style="position:absolute; left:0; right:0; top: 120px; text-align:center; color: var(--ink); font-size: 60px">A family needs its own: <span class="hand" style="font-size: 76px; font-weight: 700">the dog, Nani, bath time.</span></div>
+    <div id="cards"></div>
+  </div>
+
+  <!-- 4 title -->
+  <div class="layer center" id="s-title">
+    <div style="position: relative; padding: 70px 120px 60px; background: var(--card); border-radius: 10px; box-shadow: 0 1px 0 var(--line), 0 50px 70px -50px #6b5532;" id="tcard">
+      <div class="tape" style="width: 170px; margin-left: -85px; top: -18px; height: 40px"></div>
+      <div class="big" style="font-size: 150px">Our Words</div>
+      <div class="big-hand" style="font-size: 78px; margin-top: 4px">a family's own sign dictionary</div>
+    </div>
+    <div class="small line" id="t2" style="margin-top: 54px; font-size: 30px">For hearing families of Deaf children · built on Sign-Speak IRIS 5</div>
+  </div>
+
+  <!-- product scenes -->
+  <div class="layer" id="s-prod" style="opacity: 0">
+    <div id="col">
+      <div id="chapter"><span class="n">1</span><span class="t">The book</span></div>
+    </div>
+    <div id="foot"><b>Live app</b> · our-words.pages.dev · sample family, placeholder recordings</div>
+    <div id="phoneWrap">
+      <div class="phone"></div>
+      <div class="screen" id="screen"></div>
+      <div class="pill"></div>
+    </div>
+    <div class="chip" id="credit"><span class="tag">Test clip on the camera</span><br><b>"Hello", signed by E5SUON</b><br>Wikimedia Commons, CC BY-SA 3.0. Played through a test camera. Not a family member.</div>
+    <div class="chip" id="cut"><span class="ff">Waiting cut</span><span id="cutText">12 s of reading shortened</span></div>
+    <div id="detail"></div>
+  </div>
+
+  <!-- how -->
+  <div class="layer" id="s-how">
+    <div class="mid line" id="h0" style="position:absolute; left:0; right:0; top: 90px; text-align:center; color: var(--ink); font-size: 58px">How Sign-Speak is used</div>
+    <div class="node" id="n1" style="left: 160px; top: 250px; width: 400px"><h4>The parent's phone</h4><p>6 seconds of video, the sign done twice, recorded as MP4</p></div>
+    <div class="node" id="n2" style="left: 760px; top: 250px; width: 400px"><h4>Our server function</h4><p>Holds the API key. Sends the clip. Keeps nothing.</p></div>
+    <div class="node ext" id="n3" style="left: 1360px; top: 250px; width: 400px"><h4>IRIS 5 reads it</h4><p><code>iris.5.glance</code><br><code>POST /v1/sign/translations</code></p></div>
+    <div class="node" id="n4" style="left: 160px; top: 560px; width: 400px"><h4>Everyday word</h4><p>"milk", "bath time", "sleep"</p></div>
+    <div class="node ext" id="n5" style="left: 760px; top: 560px; width: 400px"><h4>The avatar signs it</h4><p><code>slg.3.md</code><br><code>POST /v1/sign/generations</code></p></div>
+    <div class="node" id="n6" style="left: 1360px; top: 560px; width: 400px"><h4>Saved once per word</h4><p>Cached on Cloudflare, so every family after that gets it free.</p></div>
+    <div class="arrow" id="a1" style="left: 570px; top: 335px; width: 175px"></div>
+    <div class="arrow" id="a2" style="left: 1170px; top: 335px; width: 175px"></div>
+    <div class="arrow" id="a4" style="left: 570px; top: 645px; width: 175px"></div>
+    <div class="arrow" id="a5" style="left: 1170px; top: 645px; width: 175px"></div>
+    <div class="lab" id="l1" style="left: 1370px; top: 450px">"Iris read: hello."</div>
+    <div class="priv" id="priv"><span>No accounts</span><span>The book stays on the phone</span><span>Clips are read, never stored</span><span>Iris never grades a name sign</span></div>
+  </div>
+
+  <!-- close -->
+  <div class="layer center" id="s-close">
+    <div class="big line" id="c1">Deaf people are the teachers.</div>
+    <div class="mid line" id="c2" style="margin-top: 26px">Our Words helps the family keep up, one word a night.</div>
+    <div class="line" id="c3" style="margin-top: 70px; padding: 22px 46px; border-radius: 60px; background: var(--accent); color: #fff; font-family: var(--serif); font-weight: 600; font-size: 50px">our-words.pages.dev</div>
+    <div class="small line" id="c4" style="margin-top: 26px; font-size: 28px">Free, no sign-up, on any phone with Chrome, Edge or Safari</div>
+    <div class="small line" id="c5" style="margin-top: 60px; font-size: 28px; color: var(--ink-soft)">Learn from Deaf teachers: Gallaudet University ASL Connect · National Association of the Deaf</div>
+  </div>
+
+  <!-- credits -->
+  <div class="layer center" id="s-cred">
+    <div class="cred">
+      <b>Our Words</b> · an entry to the Sign-Speak IRIS 5 hackathon, December 2026 · MIT licence, github.com/lcbasu/our-words<br>
+      All app footage is the live site, captured with an automated browser. Reading waits are shortened and marked.<br>
+      Test sign clip: "Hello" by E5SUON, Wikimedia Commons, CC BY-SA 3.0 (commons.wikimedia.org/wiki/File:Hello1.ogv)<br>
+      Avatar: Sign-Speak <i>slg.3.md</i> · Readings: Sign-Speak IRIS 5 <i>iris.5.glance</i><br>
+      The Patels are a sample family; their recordings are placeholders until real signers record them.<br>
+      Original music, synthesised for this film. No voiceover: everything is in the captions.
+    </div>
+  </div>
+
+  <div class="vignette"></div>
+  <div class="grain"></div>
+</div>
+<script src="film.js"></script>
+</body>
+</html>
