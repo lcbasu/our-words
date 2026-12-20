@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <title>Our Words: submission answers</title>
-<meta name="description" content="Draft written answers for the IRIS 5 Sign-Speak hackathon submission.">
+<meta name="description" content="Final written answers for the IRIS 5 Sign-Speak hackathon submission.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Inter:wght@400;500;600&display=swap">
@@ -435,62 +435,95 @@ table.trk th{font-size:12px;white-space:normal;vertical-align:bottom}table.trk t
 <div class="wrap">
 
 <header>
-  <div class="kicker">Our Words · IRIS 5 hackathon submission · draft 2 · 19 December 2026</div>
-  <h1>Written answers, <mark>ready to paste</mark></h1>
-  <p class="lede">Draft answers for the submission form, a 3-minute film outline, and the gaps to close before 31 December, 23:59 ET.</p>
+  <div class="kicker">Our Words · IRIS 5 hackathon submission · final · 20 December 2026</div>
+  <h1>Every form field, <mark>ready to paste</mark></h1>
+  <p class="lede">Checked against the official rules on 20 December. Nothing blocks submission; Lokesh uploads the film, pastes these answers and submits by 31 December, 23:59 ET.</p>
   <nav class="toc2">
-    <a href="#links">Links</a>
-    <a href="#new">What's new</a>
-    <a href="#endpoints">Endpoints</a>
-    <a href="#verify">Verification</a>
-    <a href="#impact">Deaf community</a>
+    <a href="#rules">Rules check</a>
+    <a href="#fields">Form fields</a>
     <a href="#film">Film</a>
+    <a href="#impact">Deaf community</a>
+    <a href="#evidence">Evidence</a>
     <a href="#gaps">Before submitting</a>
   </nav>
 </header>
 
-<section id="links" class="first">
-  <h2>Links</h2>
+<section id="rules" class="first">
+  <h2>Rules check</h2>
   <div class="tbl"><table>
-    <tr><th>What</th><th>Link</th><th>State</th></tr>
-    <tr><td>Live app (free, no sign-up, through 5 Jan)</td><td>https://our-words.pages.dev</td><td><span class="pill p-good">Live</span></td></tr>
-    <tr><td>Repo (MIT)</td><td>https://github.com/lcbasu/our-words</td><td><span class="pill p-good">Public, CI green</span></td></tr>
-    <tr><td>Which adapter is active</td><td>https://our-words.pages.dev/api/status</td><td><span class="pill p-good">Live, real IRIS 5 readings</span></td></tr>
-    <tr><td>Film</td><td>to add</td><td><span class="pill p-bad">Not made</span></td></tr>
+    <tr><th>Requirement</th><th>Ours</th><th>State</th></tr>
+    <tr><td>Working prototype, free for judges through 5 Jan 2027</td><td>https://our-words.pages.dev, no sign-up</td><td><span class="pill st-done">Done</span></td></tr>
+    <tr><td>Meaningful use of the Sign-Speak API (IRIS 5 encouraged)</td><td>IRIS 5 recognition + slg.3.md avatar</td><td><span class="pill st-done">Done</span></td></tr>
+    <tr><td>Demo video, 3 min or less, public or unlisted on YouTube or Vimeo</td><td>2:39 film, captioned, no voiceover</td><td><span class="pill st-to-do">Lokesh uploads</span></td></tr>
+    <tr><td>No third-party copyrighted material without permission</td><td>Original score; one CC BY-SA 3.0 clip, credited on screen</td><td><span class="pill st-done">Done</span></td></tr>
+    <tr><td>ASL video used with the consent of the people in it</td><td>Only the CC-licensed Wikimedia clip, shown as a test input, never as a family member</td><td><span class="pill p-warn">Moderate risk</span></td></tr>
+    <tr><td>New parts identified; only new parts scored</td><td>All new, first commit 19 Dec 2026</td><td><span class="pill st-done">Done</span></td></tr>
+    <tr><td>Technical verification (one form)</td><td>Public MIT repo, CI, live status endpoint</td><td><span class="pill st-done">Done</span></td></tr>
+    <tr><td>Deaf testers or real recordings</td><td>Not required by the rules; none claimed</td><td><span class="pill p-warn">Weakest point for the 30% criterion</span></td></tr>
+    <tr><td>Entry is final once submitted</td><td>Submit only after the film link is checked logged out</td><td><span class="pill st-to-do">Lokesh</span></td></tr>
+  </table></div>
+  <p class="small">Source: sign-speak.com/hackathon and sign-speak.com/hackathon/rules (sections 3, 4, 6, 7, 10), read 20 Dec 2026 · high</p>
+  <div class="tbl"><table>
+    <tr><th>Judging criterion</th><th>Weight</th><th>Where we score</th></tr>
+    <tr><td>Impact on the Deaf community</td><td>30%</td><td>Child as teacher; name signs never invented; avatar only a labelled aid; links to Deaf-led classes</td></tr>
+    <tr><td>Technical implementation</td><td>25%</td><td>Works live for judges; key server-side; idempotent jobs; per-word avatar cache; 75 tests in CI</td></tr>
+    <tr><td>Innovation and creativity</td><td>20%</td><td>The family's own vocabulary, taught by the Deaf child; honest "Iris read: X" feedback</td></tr>
+    <tr><td>Accessibility and UX</td><td>15%</td><td>Mobile first, keyboard focus, high-contrast mode, captions on every video, slow motion</td></tr>
+    <tr><td>Demonstration</td><td>10%</td><td>Captions-first film, real live readings, waits marked</td></tr>
   </table></div>
 </section>
 
-<section id="new">
-  <h2>What's new</h2>
-  <blockquote>
-    <p>Our Words is a family's own sign dictionary for hearing parents of Deaf children. The Deaf child records the family's name signs and personal words (the dog, Nani, bath time), and the Sign-Speak avatar shows the remaining everyday words. Each night, parents practise three words from their child's day: they sign to the camera, IRIS 5 reads it, and the app says exactly what Iris read ("Iris read: milk. That's it.") before playing the child's own version.</p>
-    <p>Sign-learning apps teach a fixed list: NVIDIA Signs a starter set, PopSign 500+ first words, The ASL App a 2,500-sign library that never watches you back. None teaches your family's own vocabulary, and none puts the Deaf child in the teacher's seat. Our Words never invents a name sign: name signs come only from a person's own recording, the avatar can't sign them, and Iris never grades them.</p>
-  </blockquote>
-</section>
-
-<section id="endpoints">
-  <h2>Endpoints used</h2>
+<section id="fields">
+  <h2>Form fields</h2>
   <div class="tbl"><table>
-    <tr><th>Endpoint</th><th>Used for</th><th>Details</th><th>Code</th></tr>
-    <tr><td><code>POST /v1/sign/translations</code></td><td>Reading a parent's 6 s practice clip (the word signed twice)</td><td><code>iris.5.glance</code>; inline base64 MP4 in <code>input.data</code> with <code>mime_type</code>; <code>Idempotency-Key</code> per attempt</td><td><span class="src">src/server/adapters.ts, functions/api/recognize/index.ts</span></td></tr>
-    <tr><td><code>GET /v1/sign/translations/{id}</code></td><td>Polling the reading</td><td>Browser polls our function, which holds the key</td><td><span class="src">functions/api/recognize/[id].ts</span></td></tr>
-    <tr><td><code>POST /v1/sign/generations</code></td><td>Avatar video for everyday words</td><td><code>slg.3.md</code>, avatar <code>v2-subject-2</code>, solid backdrop in the app's paper colour #F3EFE6; idempotency key per word per day</td><td><span class="src">functions/api/avatar/index.ts</span></td></tr>
-    <tr><td><code>GET /v1/sign/generations/{id}</code></td><td>Fetching the finished MP4</td><td>Downloaded once into Workers KV; every later view for every family is free</td><td><span class="src">functions/api/avatar/index.ts</span></td></tr>
+    <tr><th>Field</th><th>Paste</th></tr>
+    <tr><td>Your name *</td><td>Lokesh Basu</td></tr>
+    <tr><td>Email *</td><td>The email Lokesh registered with</td></tr>
+    <tr><td>Project name *</td><td>Our Words</td></tr>
+    <tr><td>Working prototype *</td><td>See below</td></tr>
+    <tr><td>Demo video *</td><td>The unlisted YouTube link of <code>film/out/our-words-film-upload.mp4</code></td></tr>
+    <tr><td>Product feedback, 1 to 5 *</td><td>4 (recommended: easy to integrate; WebM refusal and short-clip behaviour cost time)</td></tr>
+    <tr><td>Rules, privacy, contact consent *</td><td>Lokesh ticks</td></tr>
+    <tr><td>Team name</td><td>Leave blank (solo entry)</td></tr>
+    <tr><td>Collaborators</td><td>Leave blank</td></tr>
+    <tr><td>Code repository</td><td>https://github.com/lcbasu/our-words</td></tr>
   </table></div>
-  <p class="small">Not used: realtime WebRTC. A 6 s clip over REST is enough for single-word practice and keeps the key server-side with no client secrets (plan D-2).</p>
+  <h3 id="f-short">Short description * <span class="pill p-good">253 characters</span></h3><blockquote><p>Our Words is a family&#x27;s own sign dictionary for hearing parents of Deaf children. The Deaf child records the family&#x27;s name signs, the Sign-Speak avatar shows everyday words, and IRIS 5 reads three practice words each night and says exactly what it read.</p></blockquote>
+  <h3 id="f-problem">Problem solved and target audience * <span class="pill p-good">941 / 1000 characters</span></h3><blockquote><p>Over 90% of Deaf children are born to hearing parents (Mitchell &amp; Karchmer, Sign Language Studies, 2004). Those parents learn to sign from apps that teach everyone the same list: cat, ball, apple. What a family actually needs is its own words: the dog&#x27;s name, Nani, bath time, the name sign their child uses for Mum. Name signs are given by Deaf people and can&#x27;t be looked up anywhere.</p><p>Our Words is for hearing parents and siblings of a Deaf child. The child (or a Deaf adult in their life) records the family&#x27;s name signs and personal words, so the child is the teacher. The Sign-Speak avatar shows the remaining standard words, labelled a practice aid. Each night the parent practises three words from the child&#x27;s day: they sign to the phone camera, IRIS 5 reads it, and the app says exactly what Iris read, then plays the reference again. It never invents a name sign, and it is free, with no account; the family book stays on the phone.</p></blockquote>
+  <h3 id="f-new">Which parts are new * <span class="pill p-good">835 / 1000 characters</span></h3><blockquote><p>Everything is new, built from scratch during the submission period (first commit 19 December 2026, after API access opened); there was no earlier project.</p><p>New: the family sign book (name signs, family signs, everyday words) stored on the device with export and import; recording with the phone camera; the rule, enforced in code and tests, that a name sign needs a person&#x27;s own recording and is never signed by the avatar or graded by Iris; nightly practice of three words from the child&#x27;s day with IRIS 5 recognition and plain feedback (&quot;Iris read: hello. That&#x27;s it.&quot;); a sign matcher with synonyms; Sign-Speak avatar videos for everyday words, rendered once per word and cached for every family; a mirror for name signs; a labelled sample family; daily caps on paid calls; 60 unit and 15 end-to-end tests with CI; and the demo film.</p></blockquote>
+  <h3 id="f-prototype">Working prototype * <span class="pill p-good">391 characters</span></h3><blockquote><p>https://our-words.pages.dev (free, no sign-up, live through 5 January 2027). Use Chrome, Edge or Safari with a camera. Tap &quot;Open the Patels&#x27; book&quot; for a ready-made sample family, then &quot;Practise with Iris&quot;, or open any everyday word and tap &quot;Practise this word with Iris&quot;. Sign the word twice in the 6-second window. https://our-words.pages.dev/api/status shows that live IRIS 5 is connected.</p></blockquote>
+  <h3 id="f-integration">How Sign-Speak is integrated * <span class="pill p-good">879 / 1000 characters</span></h3><blockquote><p>Recognition: the phone records a 6-second MP4 (the sign done twice). Our Cloudflare Pages Function sends it to POST /v1/sign/translations with model iris.5.glance as inline base64 media, with an Idempotency-Key per attempt, then the browser polls GET /v1/sign/translations/{id} through the function, so the API key never reaches the browser. No hint is sent, so Iris can&#x27;t be nudged towards the answer; the app shows Iris&#x27;s text and compares it to the target word with synonyms. Clips are not stored by our server.</p><p>Avatar: for everyday words, POST /v1/sign/generations (slg.3.md, avatar v2-subject-2, backdrop in the app&#x27;s paper colour), then GET /v1/sign/generations/{id}; the MP4 is stored once per word in Workers KV, so each word is paid for once and is free for every family after.</p><p>IRIS 5 is the core of nightly practice: it is the only thing that watches the parent sign.</p></blockquote>
+  <h3 id="f-verify">Technical verification * <span class="pill p-good">805 / 1000 characters</span></h3><blockquote><p>Public repo (MIT): https://github.com/lcbasu/our-words. From a clean clone, npm ci &amp;&amp; npm test runs 60 unit tests (sign matching, storage and export, both API adapters, every server function, the name-sign rule); npm run test:e2e runs 15 end-to-end tests on mobile and desktop with a fake camera (onboarding, adding a recorded name sign, practising, the mirror, export and import, keyboard focus). GitHub Actions runs both on every pull request.</p><p>On production, IRIS 5 read a CC-licensed Wikimedia Commons clip of HELLO signed twice as &quot;Hello!&quot; (19 and 20 December 2026). The demo film shows two of these live readings, captured from the real site with an automated browser. Code: src/server/adapters.ts, functions/api/recognize, functions/api/avatar. Live adapter: https://our-words.pages.dev/api/status.</p></blockquote>
+  <h3 id="f-worked">What worked well <span class="pill p-good">305 characters</span></h3><blockquote><p>The OpenAPI spec made the request shapes clear, and inline base64 media meant no upload step. Idempotency keys and the async job model fit a serverless function well. IRIS 5 read a twice-signed word reliably, and slg.3.md avatar clips are short and clean, with a backdrop colour we could match to the app.</p></blockquote>
+  <h3 id="f-improve">What should be improved <span class="pill p-good">540 characters</span></h3><blockquote><p>Chrome&#x27;s default MediaRecorder WebM fails with unsupported_media; accepting WebM (or saying so in the docs) would save people time, since that is what most browsers record. A single sign of about 2.4 s came back empty while the same sign done twice was read, so guidance on minimum clip length for one-word recognition would help. Per-call pricing on the dashboard, and a note on what confidence means, would help apps decide when to trust a reading: a clear twice-signed HELLO scored 0.99 sent as a file and 0.5 through a browser recorder.</p></blockquote>
 </section>
 
-<section id="verify">
-  <h2>Technical verification</h2>
-  <blockquote>
-    <p>The repo works from a clean clone: <code>npm ci && npm test</code> runs 60 unit tests (sign matching, on-device storage and export/import, both API adapters, every Pages Function, the name-sign rule). <code>npx playwright install chromium && npm run test:e2e</code> runs 15 end-to-end tests on mobile and desktop against <code>wrangler pages dev</code> with a fake camera: onboarding, adding a recorded name sign, practising three words, the name-sign mirror, exporting and re-importing the family book, and keyboard focus. GitHub Actions runs all of it on every pull request. On production, a CC-licensed clip of HELLO signed twice came back from IRIS 5 as "Hello!" (confidence 0.99), and Iris's reading of a 14 s clip, "Book. Every day, my daughter and I read a book.", matched the target "book".</p>
-  </blockquote>
+<section id="film">
+  <h2>Film, 2:39</h2>
+  <div class="tbl"><table>
+    <tr><th>File</th><th>Use</th></tr>
+    <tr><td><code>film/out/our-words-film-1080p.mp4</code></td><td>Master, 1920×1080, 30 fps</td></tr>
+    <tr><td><code>film/out/our-words-film-upload.mp4</code></td><td>Upload this one (under 100 MB)</td></tr>
+    <tr><td><code>film/out/our-words-film.en.srt</code></td><td>Optional caption track for YouTube; the captions are also burned in</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>Time</th><th>Scene</th><th>On screen</th></tr>
+    <tr><td>0:00–0:08</td><td>Aanya</td><td>"Aanya is seven. She's Deaf. Everyone else at home is hearing." Sample family label.</td></tr>
+    <tr><td>0:08–0:19</td><td>The fact</td><td>100-dot grid: over 90% of Deaf children have hearing parents (Mitchell &amp; Karchmer, 2004).</td></tr>
+    <tr><td>0:19–0:32</td><td>The gap</td><td>Generic word cards fall away; the family's own cards arrive.</td></tr>
+    <tr><td>0:32–0:39</td><td>Title</td><td>Our Words, a family's own sign dictionary.</td></tr>
+    <tr><td>0:39–1:16</td><td>Book, never invented</td><td>Live app: the Patels' book, placeholders labelled, the name-sign rule refusing to save without a recording, the mirror.</td></tr>
+    <tr><td>1:16–1:35</td><td>Everyday words</td><td>The cached Sign-Speak avatar signing "milk", slow motion; adding "hello".</td></tr>
+    <tr><td>1:35–2:11</td><td>Tonight's practice</td><td>Two real IRIS 5 readings: "milk" signed as HELLO on purpose → "Iris read: hello. Not quite."; "hello" → "That's it." Waits shortened and marked.</td></tr>
+    <tr><td>2:11–2:23</td><td>How it works</td><td>Endpoints, models, the per-word cache, privacy.</td></tr>
+    <tr><td>2:23–2:39</td><td>Close and credits</td><td>"Deaf people are the teachers", URL, Deaf-led classes, full credits.</td></tr>
+  </table></div>
   <ul class="ruled">
-    <li><b>60 unit tests pass</b>: high · <span class="src">npm test, 19 Dec 2026</span></li>
-    <li><b>15 e2e tests pass (1 desktop-only test skipped on mobile)</b>: high · <span class="src">npx playwright test, 19 Dec 2026</span></li>
-    <li><b>CI green on PRs #1 and #2</b>: high · <span class="src">github.com/lcbasu/our-words/actions</span></li>
-    <li><b>Real IRIS 5 reading verified on production</b>: high · <span class="src">"Hello!" 0.992 and "Book. Every day…" 0.985 from Wikimedia Commons CC clips, 19 Dec 2026</span></li>
-    <li><b>Chrome WebM is refused, MP4 is read; the app records MP4</b>: high · <span class="src">live jobs, 19 Dec 2026</span></li>
+    <li><b>No voiceover; every sentence is a burned-in caption</b>: high · <span class="src">film/film.js CAPS</span></li>
+    <li><b>The only signer on camera is the CC clip, credited on screen while visible and in the credits</b>: high · <span class="src">Hello1.ogv, E5SUON, CC BY-SA 3.0</span></li>
+    <li><b>Both readings are real production calls made for the film (2 of the 3 allowed)</b>: high · <span class="src">/api/status recognize used 2, 20 Dec 2026</span></li>
+    <li><b>The new word "hello" was given no avatar video, so no new avatar credit was spent; the film crops to the result</b>: high · <span class="src">film/capture.mjs route for /api/avatar?word=hello</span></li>
+    <li><b>Score is original, synthesised in code</b>: high · <span class="src">film/music.py</span></li>
   </ul>
 </section>
 
@@ -504,35 +537,35 @@ table.trk th{font-size:12px;white-space:normal;vertical-align:bottom}table.trk t
     <tr><td>Honest machine feedback</td><td>Every result starts with what Iris read; no hint is sent to bias it; canned answers are always labelled.</td></tr>
     <tr><td>Privacy</td><td>No accounts; family book stays on the phone; clips are read and never stored by our server.</td></tr>
   </table></div>
-  <p class="small">Deaf testers and signers: to be recruited and credited by name. None are claimed yet.</p>
+  <p class="small">Deaf testers: none yet, and none are claimed anywhere in the entry or film.</p>
 </section>
 
-<section id="film">
-  <h2>Film outline, 2:50</h2>
-  <div class="tbl"><table>
-    <tr><th>Time</th><th>Scene</th><th>On screen</th></tr>
-    <tr><td>0:00–0:20</td><td>The problem</td><td>Over 90% of Deaf children are born to hearing parents (source to confirm before use). Generic apps teach "cat", not your dog's name.</td></tr>
-    <tr><td>0:20–0:55</td><td>The child teaches</td><td>A real Deaf child or adult records a name sign; the card lands in the book with tape: "name sign · recorded by …".</td></tr>
-    <tr><td>0:55–1:50</td><td>Tonight's three words</td><td>A parent on a phone: watch, 3-2-1, sign "milk" twice; "Iris read: more. Not quite."; again; "Iris read: milk. That's it."; the child's version plays.</td></tr>
-    <tr><td>1:50–2:15</td><td>The avatar's place</td><td>An everyday word with the avatar, labelled practice aid; "Record her way" replaces it.</td></tr>
-    <tr><td>2:15–2:35</td><td>Never invented</td><td>Trying to add a name sign without a recording; the rule explains itself. Mirror practice for Nani.</td></tr>
-    <tr><td>2:35–2:50</td><td>Close</td><td>Deaf testers credited by name; our-words.pages.dev; links to Deaf-led classes.</td></tr>
-  </table></div>
-  <p class="small">Every signer on camera is a real person who agreed to it. The sample family's placeholders are never shown as real signing.</p>
+<section id="evidence">
+  <h2>Evidence and risks</h2>
+  <ul class="ruled">
+    <li><b>Over 90% of Deaf children are born to hearing parents</b>: high · <span class="src">Mitchell, R. E. &amp; Karchmer, M. A. (2004). Chasing the mythical ten percent. Sign Language Studies 4(2), 138–163: fewer than 5% of deaf and hard of hearing US students receiving special education are known to have a deaf parent (muse.jhu.edu/article/51652)</span></li>
+    <li><b>PopSign teaches 500+ signs, not about 100</b>: high · <span class="src">PopSign App Store listing (MacArthur-Bates CDI); fixed in docs/mock-approved.html</span></li>
+    <li><b>IRIS 5 read the twice-signed HELLO clip as "Hello!" twice through the live app</b>: high · <span class="src">film capture, 20 Dec 2026, confidence 0.5 each</span></li>
+    <li><b>60 unit + 15 e2e tests pass</b>: high · <span class="src">npm test, npx playwright test; CI on this PR</span></li>
+    <li><b>Risk: the CC clip's signer did not consent to this film specifically</b>: moderate · <span class="src">CC BY-SA 3.0 grants reuse with credit; the rules ask for consent of people in ASL video (section 4). Mitigation: shown only as test input, credited, no face in Sponsor's licence (section 10)</span></li>
+    <li><b>Risk: judges weigh Deaf involvement at 30% and we have no Deaf testers</b>: high · <span class="src">rules section 6</span></li>
+  </ul>
 </section>
 
 <section id="gaps">
   <h2>Before submitting</h2>
   <div class="tbl"><table>
-    <tr><th>#</th><th>Gap</th><th>Owner</th><th>Status</th></tr>
-    <tr><td class="w-id">1</td><td>Put credit on the Sign-Speak key</td><td>Lokesh</td><td><span class="pill st-done">Done</span></td></tr>
-    <tr><td class="w-id">2</td><td>One real reading on production, then pre-render 6 avatar words</td><td>Claude</td><td><span class="pill st-done">Done</span></td></tr>
-    <tr><td class="w-id">3</td><td>Deaf signers for the film and testers to credit</td><td>Lokesh</td><td><span class="pill st-to-do">To do</span></td></tr>
-    <tr><td class="w-id">4</td><td>Film, 3 minutes or less</td><td>Lokesh</td><td><span class="pill st-to-do">To do</span></td></tr>
-    <tr><td class="w-id">5</td><td>Paste these answers and submit by 31 Dec, 23:59 ET</td><td>Lokesh</td><td><span class="pill st-to-do">To do</span></td></tr>
+    <tr><th>#</th><th>Step</th><th>Owner</th><th>Status</th></tr>
+    <tr><td class="w-id">1</td><td>Credit on the Sign-Speak key</td><td>Lokesh</td><td><span class="pill st-done">Done</span></td></tr>
+    <tr><td class="w-id">2</td><td>Real readings on production; 6 avatar words cached</td><td>Claude</td><td><span class="pill st-done">Done</span></td></tr>
+    <tr><td class="w-id">3</td><td>Film, 2:39, captions burned in</td><td>Claude</td><td><span class="pill st-done">Done</span></td></tr>
+    <tr><td class="w-id">4</td><td>Upload the film to YouTube as Unlisted; check it plays logged out</td><td>Lokesh</td><td><span class="pill st-to-do">To do</span></td></tr>
+    <tr><td class="w-id">5</td><td>Merge the film PR</td><td>Lokesh</td><td><span class="pill st-to-do">To do</span></td></tr>
+    <tr><td class="w-id">6</td><td>Optional: a Deaf adult or teacher tries it; credit them by name only with their consent</td><td>Lokesh</td><td><span class="pill st-needs-your-decision">Needs your decision</span></td></tr>
+    <tr><td class="w-id">7</td><td>Paste these answers, tick the agreements, submit by 31 Dec, 23:59 ET</td><td>Lokesh</td><td><span class="pill st-to-do">To do</span></td></tr>
   </table></div>
   <div class="foot">
-    Our Words · written answers for the IRIS 5 submission
+    Our Words · final answers for the IRIS 5 submission
     <span class="src">Source: docs/submission.html</span>
   </div>
 </section>

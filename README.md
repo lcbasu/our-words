@@ -48,6 +48,10 @@ Run against production with CC-licensed Wikimedia Commons clips (test only, neve
 
 So the recorder uses MP4 and practice asks for the sign twice in 6 s. Browsers that can only record WebM (Firefox) get a clear message.
 
+## The film
+
+`film/` makes the 2:39 demo film from the live site. `capture.mjs` records the real app with Playwright (Chrome's test camera plays a CC-licensed Wikimedia Commons clip, credited on screen and never shown as a family member), `film.html` and `film.js` lay out the captioned scenes, `music.py` synthesises the score, and `build.sh` renders, mixes and writes an upload copy plus an `.srt` caption track to `film/out/` (not committed). There is no voiceover: every sentence is a burned-in caption.
+
 ## Run it
 
 ```bash
