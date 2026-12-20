@@ -27,11 +27,12 @@ if (mode === "stills") {
 } else {
   const fps = +(process.argv[3] || 30);
   const frames = Math.ceil(tl.total * fps);
-  const out = path.join(dir, "out", scale === 2 ? "video-4k.mp4" : "video.mp4");
+  const start = +(process.env.START || 0);   // resume after a crash: START=<frame> writes a part file
+  const out = path.join(dir, "out", (scale === 2 ? "video-4k" : "video") + (start ? `-from-${start}` : "") + ".mp4");
   const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(fps), "-c:v", scale === 2 ? "mjpeg" : "png", "-i", "-",
     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", scale === 2 ? "19" : "16", "-preset", scale === 2 ? "medium" : "slow", "-tune", "stillimage", "-movflags", "+faststart", out], { stdio: ["pipe", "inherit", "inherit"] });
   const t0 = Date.now();
-  for (let i = 0; i < frames; i++) {
+  for (let i = start; i < frames; i++) {
     await page.evaluate((t) => window.seek(t), i / fps);
     const buf = await page.screenshot(scale === 2 ? { type: "jpeg", quality: 95 } : { type: "png" });
     if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
